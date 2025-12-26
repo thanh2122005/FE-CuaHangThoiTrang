@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm - HD Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sanpham.css">
+</head>
+
+<body>
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold text-rose-600 flex items-center">
+                    <i class="fas fa-tshirt mr-2"></i>
+                    HD Fashion
+                </a>
+                <span class="ml-2 text-sm bg-rose-100 text-rose-800 px-2 py-1 rounded-full hidden md:block">Hải
+                    Dương</span>
+            </div>
+
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="font-medium text-gray-700 hover:text-rose-600 transition-bg">Trang chủ</a>
+                <a href="sanpham.html" class="font-medium text-rose-600 transition-bg">Sản phẩm</a>
+                <a href="bosuutap.html" class="font-medium text-gray-700 hover:text-rose-600 transition-bg">Bộ sưu
+                    tập</a>
+                <a href="khuyenmai.html" class="font-medium text-gray-700 hover:text-rose-600 transition-bg">Khuyến
+                    mãi</a>
+                <a href="lienhe.html" class="font-medium text-gray-700 hover:text-rose-600 transition-bg">Liên hệ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button class="relative" id="cart-button">
+                    <i class="fas fa-shopping-cart text-xl text-gray-700 hover:text-rose-600"></i>
+                    <span
+                        class="absolute -top-2 -right-2 bg-rose-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                        id="cart-count">0</span>
+                </button>
+                <div id="auth-area" class="hidden md:block">
+                    <!-- Will be updated by JavaScript -->
+                </div>
+                <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-white shadow-lg py-3 px-4" id="mobile-menu">
+            <a href="index.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Trang chủ</a>
+            <a href="sanpham.html" class="block py-2 font-medium text-rose-600">Sản phẩm</a>
+            <a href="bosuutap.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Bộ sưu tập</a>
+            <a href="khuyenmai.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Khuyến mãi</a>
+            <a href="lienhe.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Liên hệ</a>
+            <a href="login.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Đăng nhập</a>
+        </div>
+    </header>
+
+    <main class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold text-center mb-12">Tất cả sản phẩm của chúng tôi</h1>
+
+            <!-- Thanh tìm kiếm -->
+            <div class="mb-6">
+                <div class="relative max-w-2xl mx-auto">
+                    <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm theo tên..."
+                        class="w-full px-4 py-3 pl-12 pr-4 border-2 border-gray-200 rounded-full focus:border-rose-500 focus:outline-none transition-colors">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <button id="clear-search"
+                        class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-rose-600 hidden">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bộ lọc -->
+            <div class="bg-white rounded-lg shadow-sm p-4 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- Lọc theo loại -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-tag mr-1"></i> Loại sản phẩm
+                        </label>
+                        <select id="filter-category"
+                            class="w-full border border-gray-300 rounded-md p-2 text-gray-700 focus:border-rose-500 focus:outline-none">
+                            <option value="all">Tất cả</option>
+                            <option value="ao">Áo</option>
+                            <option value="quan">Quần</option>
+                            <option value="giay">Giày</option>
+                            <option value="vay">Váy</option>
+                            <option value="phukien">Phụ Kiện</option>
+                            <option value="bodobo">Bộ Đồ</option>
+                        </select>
+                    </div>
+
+                    <!-- Lọc theo giới tính -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-users mr-1"></i> Giới tính
+                        </label>
+                        <select id="filter-gender"
+                            class="w-full border border-gray-300 rounded-md p-2 text-gray-700 focus:border-rose-500 focus:outline-none">
+                            <option value="all">Tất cả</option>
+                            <option value="nam">Nam</option>
+                            <option value="nu">Nữ</option>
+                            <option value="unisex">Unisex</option>
+                        </select>
+                    </div>
+
+                    <!-- Lọc theo giá -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-dollar-sign mr-1"></i> Khoảng giá
+                        </label>
+                        <select id="filter-price"
+                            class="w-full border border-gray-300 rounded-md p-2 text-gray-700 focus:border-rose-500 focus:outline-none">
+                            <option value="all">Tất cả</option>
+                            <option value="0-300000">Dưới 300k</option>
+                            <option value="300000-500000">300k - 500k</option>
+                            <option value="500000-700000">500k - 700k</option>
+                            <option value="700000-999999999">Trên 700k</option>
+                        </select>
+                    </div>
+
+                    <!-- Sắp xếp -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-sort mr-1"></i> Sắp xếp
+                        </label>
+                        <select id="sort-by"
+                            class="w-full border border-gray-300 rounded-md p-2 text-gray-700 focus:border-rose-500 focus:outline-none">
+                            <option value="latest">Mới nhất</option>
+                            <option value="price-asc">Giá: Thấp → Cao</option>
+                            <option value="price-desc">Giá: Cao → Thấp</option>
+                            <option value="name-asc">Tên: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Nút reset -->
+                <div class="mt-4 flex justify-end">
+                    <button id="reset-filters"
+                        class="px-4 py-2 text-sm text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-600 rounded-full transition-colors">
+                        <i class="fas fa-redo-alt mr-1"></i> Đặt lại bộ lọc
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thông tin kết quả -->
+            <div id="result-info" class="mb-4 text-gray-600">
+                <span id="product-count">0</span> sản phẩm
+            </div>
+
+            <!-- Thông báo không tìm thấy -->
+            <div id="no-results" class="hidden text-center py-123">
+                <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">Không tìm thấy sản phẩm</h3>
+                <p class="text-gray-500">Vui lòng thử lại với từ khóa hoặc bộ lọc khác</p>
+            </div>
+
+            <!-- Container hiển thị sản phẩm -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            </div>
+
+            <!-- Phân trang động -->
+            <div id="pagination-container" class="flex justify-center mt-12">
+                <nav id="pagination" class="flex items-center space-x-2" aria-label="Pagination">
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-tshirt mr-2"></i>
+                        HD Fashion
+                    </h3>
+                    <p class="text-gray-400 mb-4">Thời trang cho mọi người - Phong cách cho riêng bạn</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/thanh.bui.671471" target="_blank"
+                            class="text-gray-400 hover:text-white text-xl transition-colors"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/buithanh6355/" target="_blank"
+                            class="text-gray-400 hover:text-white text-xl transition-colors"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@thanhbui4230" target="_blank"
+                            class="text-gray-400 hover:text-white text-xl transition-colors"><i
+                                class="fab fa-youtube"></i></a>
+                        <a href="https://www.tiktok.com/@thanhbui2124" target="_blank"
+                            class="text-gray-400 hover:text-white text-xl transition-colors"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liên Kết Nhanh</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Trang chủ</a>
+                        </li>
+                        <li><a href="sanpham.html" class="text-gray-400 hover:text-white transition-colors">Sản phẩm</a>
+                        </li>
+                        <li><a href="bosuutap.html" class="text-gray-400 hover:text-white transition-colors">Bộ sưu
+                                tập</a></li>
+                        <li><a href="khuyenmai.html" class="text-gray-400 hover:text-white transition-colors">Khuyến
+                                mãi</a></li>
+                        <li><a href="lienhe.html" class="text-gray-400 hover:text-white transition-colors">Liên hệ</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Chính Sách</h4>
+                    <ul class="space-y-2">
+                        <li><a href="chinhsach.html#bao-mat"
+                                class="text-gray-400 hover:text-white transition-colors">Chính sách bảo mật</a></li>
+                        <li><a href="chinhsach.html#doi-tra"
+                                class="text-gray-400 hover:text-white transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="chinhsach.html#dieu-khoan"
+                                class="text-gray-400 hover:text-white transition-colors">Điều khoản dịch vụ</a></li>
+                        <li><a href="chinhsach.html#huong-dan"
+                                class="text-gray-400 hover:text-white transition-colors">Hướng dẫn mua hàng</a></li>
+                        <li><a href="chinhsach.html#cau-hoi"
+                                class="text-gray-400 hover:text-white transition-colors">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liên Hệ</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Số 1, Đường Thanh Niên, TP. Hải Dương</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            <span>0220 123 4567</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>thanh212@hdfashion.vn</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>8:00 - 21:00 hàng ngày</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 HD Fashion. Bảo lưu mọi quyền.</p>
+                <div class="flex space-x-6">
+                    <img src="images/visa.jpg" alt="Visa" class="h-6">
+                    <img src="images/logocard.png" alt="Mastercard" class="h-6">
+                    <img src="images/shipcod.jpg" alt="COD" class="h-6">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-lg z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Giỏ hàng của bạn</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="mb-6">
+                <div class="text-center py-8 text-gray-500" id="empty-cart-message">
+                    <i class="fas fa-shopping-cart text-4xl mb-4 text-gray-300"></i>
+                    <p>Giỏ hàng của bạn đang trống</p>
+                </div>
+            </div>
+
+            <div id="cart-summary" class="border-t border-gray-200 pt-4 hidden">
+                <div class="flex justify-between mb-2">
+                    <span>Tạm tính:</span>
+                    <span id="subtotal">0đ</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span>Giảm giá:</span>
+                    <span id="discount">0đ</span>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                    <span>Tổng cộng:</span>
+                    <span id="total">0đ</span>
+                </div>
+                <button id="checkout-button"
+                    class="block bg-rose-600 hover:bg-rose-700 text-white text-center py-3 rounded-full mt-6 font-medium transition-bg w-full">Thanh
+                    toán</button>
+                <a href="sanpham.html" class="block text-center text-gray-500 hover:text-gray-700 mt-2 text-sm">Tiếp tục
+                    mua sắm</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==============================================
+        // SANPHAM.JS - HD Fashion Product Page Script
+        // 60 sản phẩm, 12 sản phẩm/trang, phân trang động
+        // ==============================================
+
+        // ===== DỮ LIỆU SẢN PHẨM - Đồng bộ với Admin Panel =====
+        // Ưu tiên load từ localStorage (dữ liệu admin đã thêm/sửa), nếu không có thì dùng dữ liệu mặc định
+        const defaultProducts = [
+            // ========== ÁO (20 sản phẩm) ==========
+            { id: 1, name: "Áo Thun Nam HD01", description: "Chất liệu cotton cao cấp, thoáng mát", price: 299000, image: "images/sp1.jpg", category: "ao", gender: "nam", rating: 4.5, reviews: 24, badge: "Mới" },
+            { id: 2, name: "Áo Phông Nam HD02", description: "Thiết kế thoải mái vải mịn", price: 399000, oldPrice: 499000, image: "images/sp2.jpg", category: "ao", gender: "nam", rating: 4, reviews: 18, badge: "-20%" },
+            { id: 3, name: "Áo Dài Tay HD03", description: "Áo dài tay vải mịn giữ nhiệt tốt", price: 899000, image: "images/sp3.jpg", category: "ao", gender: "unisex", rating: 5, reviews: 36, badge: null },
+            { id: 4, name: "Áo Hoodie HD04", description: "Ấm áp, phong cách cho mùa lạnh", price: 599000, image: "images/sp4.jpg", category: "ao", gender: "unisex", rating: 4.5, reviews: 15, badge: null },
+            { id: 9, name: "Áo Len Nữ HD09", description: "Mềm mại, ấm áp cho mùa đông", price: 499000, image: "images/sp9.jpg", category: "ao", gender: "nu", rating: 5, reviews: 28, badge: null },
+            { id: 11, name: "Sơ Mi Công Sở HD11", description: "Thanh lịch nơi công sở, thoải mái làm việc", price: 320000, image: "images/thanhlich.png", category: "ao", gender: "unisex", rating: 4, reviews: 8, badge: "Mới" },
+            { id: 13, name: "Áo Khoác Bomber HD13", description: "Chống gió, cá tính, hợp xu hướng", price: 600000, oldPrice: 800000, image: "images/sp13.jpg", category: "ao", gender: "unisex", rating: 4.5, reviews: 19, badge: "-25%" },
+            { id: 17, name: "Áo Cardigan Nữ HD17", description: "Phong cách Hàn Quốc, chất len mềm mại", price: 390000, image: "images/sp17.jpg", category: "ao", gender: "nu", rating: 4, reviews: 11, badge: "Mới" },
+            { id: 18, name: "Áo Polo Basic Nam HD18", description: "Chất liệu cotton co giãn, dễ phối đồ", price: 270000, image: "images/sp18.jpg", category: "ao", gender: "nam", rating: 3.5, reviews: 9, badge: null },
+            { id: 21, name: "Áo Khoác Dù HD21", description: "Chống nước, nhẹ, dễ gấp gọn", price: 360000, oldPrice: 400000, image: "images/sp21.jpg", category: "ao", gender: "unisex", rating: 4, reviews: 13, badge: "-10%" },
+            { id: 25, name: "Áo Khoác Dạ HD25", description: "Chống lạnh tốt, kiểu dáng sang trọng", price: 700000, oldPrice: 1000000, image: "images/sp25.jpg", category: "ao", gender: "unisex", rating: 4, reviews: 14, badge: "-30%" },
+            { id: 26, name: "Áo Thun Unisex HD26", description: "Phong cách trẻ trung, vải cotton mềm", price: 220000, image: "images/sp26.jpg", category: "ao", gender: "unisex", rating: 3, reviews: 8, badge: "Mới" },
+            { id: 29, name: "Áo Sơ Mi Trắng HD29", description: "Chất vải dày, ít nhăn, dễ ủi", price: 280000, image: "images/sp29.jpg", category: "ao", gender: "unisex", rating: 4, reviews: 18, badge: "Bền bỉ" },
+            { id: 31, name: "Áo Khoác Jean HD31", description: "Chất liệu jean bền, cá tính", price: 450000, oldPrice: 500000, image: "images/sp31.jpg", category: "ao", gender: "unisex", rating: 4, reviews: 13, badge: "-10%" },
+            { id: 33, name: "Áo Phông Unisex HD33", description: "Thiết kế thanh lịch, chất liệu mềm mại", price: 290000, image: "images/sp1.jpg", category: "ao", gender: "nu", rating: 4, reviews: 9, badge: null },
+            { id: 41, name: "Áo Croptop Nữ HD41", description: "Năng động, trẻ trung, hợp mùa hè", price: 250000, image: "images/sp2.jpg", category: "ao", gender: "nu", rating: 4.5, reviews: 22, badge: "Hot" },
+            { id: 42, name: "Áo Thun Oversize HD42", description: "Form rộng thoải mái, phong cách streetwear", price: 320000, image: "images/sp3.jpg", category: "ao", gender: "unisex", rating: 4, reviews: 16, badge: null },
+            { id: 43, name: "Áo Blazer Nữ HD43", description: "Lịch lãm, sang trọng cho công sở", price: 890000, image: "images/sp4.jpg", category: "ao", gender: "nam", rating: 4.5, reviews: 12, badge: "Cao cấp" },
+            { id: 44, name: "Áo Vest Nữ HD44", description: "Thanh lịch, chuyên nghiệp", price: 750000, image: "images/sp9.jpg", category: "ao", gender: "nu", rating: 4, reviews: 8, badge: null },
+            { id: 45, name: "Áo Thun Local Brand HD45", description: "Thiết kế độc đáo, limited edition", price: 450000, image: "images/sp1.jpg", category: "ao", gender: "unisex", rating: 5, reviews: 35, badge: "Limited" },
+
+            // ========== QUẦN (15 sản phẩm) ==========
+            { id: 5, name: "Quần short nữ HD05", description: "Thoải mái, phù hợp với mùa hè", price: 349000, image: "images/sp5.jpg", category: "quan", gender: "nu", rating: 4, reviews: 12, badge: "Mới" },
+            { id: 6, name: "Quần ống rộng Nam HD06", description: "Chất liệu bền đẹp, dễ phối đồ", price: 450000, image: "images/sp6.jpg", category: "quan", gender: "nam", rating: 4.5, reviews: 10, badge: null },
+            { id: 7, name: "Quần ống rộng Nữ HD07", description: "Kiểu dáng thời trang, thoải mái", price: 250000, image: "images/sp7.jpg", category: "quan", gender: "nu", rating: 5, reviews: 20, badge: "Mới" },
+            { id: 20, name: "Quần Tây Nam HD20", description: "Lịch lãm, chất vải không nhăn, dễ ủi", price: 420000, image: "images/sp20.jpg", category: "quan", gender: "nam", rating: 3, reviews: 7, badge: null },
+            { id: 28, name: "Quần Jogger Nam HD28", description: "Năng động, co giãn, phù hợp thể thao", price: 340000, oldPrice: 400000, image: "images/sp28.jpg", category: "quan", gender: "nam", rating: 3, reviews: 5, badge: "-15%" },
+            { id: 34, name: "Quần Jean Nữ HD34", description: "Dáng ôm vừa vặn, bền đẹp", price: 380000, image: "images/sp5.jpg", category: "quan", gender: "nu", rating: 4.5, reviews: 15, badge: null },
+            { id: 37, name: "Quần Kaki Nam HD37", description: "Chất vải kaki cao cấp, lịch sự", price: 390000, image: "images/sp6.jpg", category: "quan", gender: "nam", rating: 5, reviews: 20, badge: null },
+            { id: 46, name: "Quần Jean Rách HD46", description: "Phong cách bụi bặm, cá tính", price: 420000, image: "images/sp46.jpg", category: "quan", gender: "unisex", rating: 4, reviews: 18, badge: "Trend" },
+            { id: 47, name: "Quần Short Thể Thao HD47", description: "Thoáng mát, co giãn tốt", price: 280000, image: "images/sp47.jpg", category: "quan", gender: "nam", rating: 4.5, reviews: 25, badge: null },
+            { id: 48, name: "Quần Culottes Nữ HD48", description: "Thanh lịch, thoải mái", price: 350000, image: "images/sp7.jpg", category: "quan", gender: "nu", rating: 4, reviews: 14, badge: null },
+            { id: 49, name: "Quần Baggy Nữ HD49", description: "Form rộng thoải mái, hợp trend", price: 380000, image: "images/sp5.jpg", category: "quan", gender: "nu", rating: 4.5, reviews: 22, badge: "Hot" },
+            { id: 50, name: "Quần Legging HD50", description: "Co giãn 4 chiều, tập gym lý tưởng", price: 290000, image: "images/sp7.jpg", category: "quan", gender: "nu", rating: 5, reviews: 30, badge: null },
+            { id: 51, name: "Quần Short Jean HD51", description: "Năng động cho mùa hè", price: 320000, image: "images/sp51.jpg", category: "quan", gender: "nu", rating: 4, reviews: 16, badge: null },
+            { id: 52, name: "Quần Tây Slimfit HD52", description: "Ôm vừa vặn, lịch sự", price: 450000, image: "images/sp20.jpg", category: "quan", gender: "nam", rating: 4.5, reviews: 12, badge: null },
+            { id: 53, name: "Quần Nỉ Thể Thao HD53", description: "Ấm áp, thoải mái cho mùa đông", price: 350000, image: "images/sp28.jpg", category: "quan", gender: "unisex", rating: 4, reviews: 19, badge: null },
+
+            // ========== VÁY (8 sản phẩm) ==========
+            { id: 12, name: "Váy Xòe Nữ HD12", description: "Thiết kế nữ tính, chất vải mềm mịn", price: 420000, image: "images/sp12.jpg", category: "vay", gender: "nu", rating: 3.5, reviews: 14, badge: null },
+            { id: 19, name: "Đầm Maxi Hoa HD19", description: "Kiểu dáng nữ tính, phù hợp đi biển", price: 510000, oldPrice: 600000, image: "images/sp19.jpg", category: "vay", gender: "nu", rating: 4.5, reviews: 17, badge: "-15%" },
+            { id: 22, name: "Váy Công Sở HD22", description: "Thanh lịch, phù hợp môi trường văn phòng", price: 480000, image: "images/sp22.jpg", category: "vay", gender: "nu", rating: 3.5, reviews: 6, badge: null },
+            { id: 27, name: "Váy Dạ Hội HD27", description: "Thiết kế sang trọng, phù hợp dự tiệc", price: 1200000, image: "images/sp27.jpg", category: "vay", gender: "nu", rating: 3.5, reviews: 7, badge: null },
+            { id: 36, name: "Váy Ngắn HD36", description: "Trẻ trung, năng động", price: 320000, image: "images/sp12.jpg", category: "vay", gender: "nu", rating: 3.5, reviews: 8, badge: null },
+            { id: 54, name: "Váy Midi Vintage HD54", description: "Phong cách retro, nữ tính", price: 450000, image: "images/sp12.jpg", category: "vay", gender: "nu", rating: 4.5, reviews: 21, badge: "Hot" },
+            { id: 55, name: "Đầm Body HD55", description: "Ôm sát, tôn dáng quyến rũ", price: 520000, image: "images/sp19.jpg", category: "vay", gender: "nu", rating: 4, reviews: 15, badge: null },
+            { id: 56, name: "Váy Babydoll HD56", description: "Xinh xắn, đáng yêu", price: 380000, image: "images/sp22.jpg", category: "vay", gender: "nu", rating: 4.5, reviews: 28, badge: "Mới" },
+
+            // ========== GIÀY (7 sản phẩm) ==========
+            { id: 8, name: "Giày Sneaker HD08", description: "Phù hợp mọi phong cách, êm ái", price: 750000, oldPrice: 880000, image: "images/sp8.jpg", category: "giay", gender: "unisex", rating: 4.5, reviews: 30, badge: "-15%" },
+            { id: 24, name: "Giày Lười Nam HD24", description: "Thiết kế trẻ trung, tiện lợi", price: 400000, oldPrice: 500000, image: "images/sp24.jpg", category: "giay", gender: "nam", rating: 4, reviews: 10, badge: "-20%" },
+            { id: 35, name: "Giày Cao Gót HD35", description: "Gót 7cm, thiết kế sang trọng", price: 550000, image: "images/sp35.jpg", category: "giay", gender: "nu", rating: 4, reviews: 12, badge: "Sang trọng" },
+            { id: 39, name: "Giày Thể Thao Nữ HD39", description: "Nhẹ, thoáng khí, đế êm ái", price: 450000, oldPrice: 600000, image: "images/sp8.jpg", category: "giay", gender: "nu", rating: 4.5, reviews: 18, badge: "-25%" },
+            { id: 57, name: "Giày Oxford Nam HD57", description: "Lịch lãm, chuẩn công sở", price: 680000, image: "images/sp24.jpg", category: "giay", gender: "nam", rating: 4.5, reviews: 14, badge: null },
+            { id: 58, name: "Sandal Nữ HD58", description: "Thoáng mát cho mùa hè", price: 350000, image: "images/sp58.jpg", category: "giay", gender: "nu", rating: 4, reviews: 22, badge: null },
+            { id: 59, name: "Giày Boot Nữ HD59", description: "Cá tính, thời trang mùa đông", price: 720000, image: "images/sp59.jpg", category: "giay", gender: "nu", rating: 4.5, reviews: 11, badge: "New" },
+
+            // ========== PHỤ KIỆN (7 sản phẩm) ==========
+            { id: 14, name: "Túi Đeo Chéo HD14", description: "Phụ kiện thời trang, tiện lợi", price: 210000, image: "images/sp14.jpg", category: "phukien", gender: "unisex", rating: 4, reviews: 6, badge: null },
+            { id: 15, name: "Mũ Lưỡi Trai HD15", description: "Chất liệu nhẹ, thoáng khí", price: 120000, image: "images/sp15.jpg", category: "phukien", gender: "unisex", rating: 3, reviews: 4, badge: "Mới" },
+            { id: 16, name: "Balo Chống Nước HD16", description: "Vải Oxford siêu bền, chống nước", price: 350000, image: "images/sp16.jpg", category: "phukien", gender: "unisex", rating: 4, reviews: 12, badge: "Bền bỉ" },
+            { id: 23, name: "Túi Tote Canvas HD23", description: "Canvas dày dặn, thân thiện môi trường", price: 180000, image: "images/sp23.jpg", category: "phukien", gender: "unisex", rating: 3, reviews: 4, badge: "Mới" },
+            { id: 32, name: "Túi Đeo Vai Nữ HD32", description: "Nhỏ gọn, tiện lợi, hợp thời trang", price: 210000, image: "images/sp32.jpg", category: "phukien", gender: "nu", rating: 3, reviews: 4, badge: "Mới" },
+            { id: 38, name: "Thắt Lưng Da HD38", description: "Da thật 100%, khóa kim loại cao cấp", price: 250000, image: "images/sp38.jpg", category: "phukien", gender: "nam", rating: 4, reviews: 7, badge: null },
+            { id: 40, name: "Ví Nam HD40", description: "Da PU cao cấp, nhiều ngăn tiện lợi", price: 180000, image: "images/sp40.jpg", category: "phukien", gender: "nam", rating: 5, reviews: 25, badge: "Bán chạy" },
+
+            // ========== BỘ ĐỒ (3 sản phẩm) ==========
+            { id: 10, name: "Set Đồ Thể Thao HD10", description: "Năng động, thoải mái khi vận động", price: 650000, oldPrice: 720000, image: "images/sp10.jpg", category: "bodobo", gender: "unisex", rating: 4.5, reviews: 22, badge: "-10%" },
+            { id: 30, name: "Bộ Đồ Ngủ Nữ HD30", description: "Vải lụa mềm mại, thoáng mát", price: 350000, image: "images/sp30.jpg", category: "bodobo", gender: "nu", rating: 3.5, reviews: 6, badge: null },
+            { id: 60, name: "Set Áo Quần Unisex HD60", description: "Phong cách Hàn Quốc, đồng bộ", price: 580000, image: "images/sp60.jpg", category: "bodobo", gender: "unisex", rating: 4.5, reviews: 19, badge: "Hot" }
+        ];
+
+        // ===== LOAD SẢN PHẨM TỪ LOCALSTORAGE (ĐỒNG BỘ VỚI ADMIN) =====
+        function loadProducts() {
+            const savedProducts = localStorage.getItem('admin_products'); //lấy dl 
+            if (savedProducts) {
+                return JSON.parse(savedProducts);
+            }
+            return defaultProducts;
+        }
+        let products = loadProducts();
+
+        // ===== CẤU HÌNH PHÂN TRANG =====
+        const PRODUCTS_PER_PAGE = 12; // 12 sản phẩm mỗi trang
+        let currentPage = 1;
+        let filteredProducts = [...products];
+
+        // ===== DOM ELEMENTS =====
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const cartButton = document.getElementById('cart-button');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCartButton = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartSummary = document.getElementById('cart-summary');
+        const cartCount = document.getElementById('cart-count');
+        const productGrid = document.getElementById('product-grid');
+        const paginationContainer = document.getElementById('pagination');
+        const productCountElement = document.getElementById('product-count');
+        const noResultsElement = document.getElementById('no-results');
+
+        let cart = [];
+
+        // ===== HÀM TIỆN ÍCH =====
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function renderStars(rating) {
+            let starsHTML = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            for (let i = 0; i < fullStars; i++) starsHTML += '<i class="fas fa-star"></i>';
+            if (hasHalfStar) starsHTML += '<i class="fas fa-star-half-alt"></i>';
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) starsHTML += '<i class="far fa-star"></i>';
+            return starsHTML;
+        }
+
+        // ===== HÀM LỌC SẢN PHẨM =====
+        function filterProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+            const categoryFilter = document.getElementById('filter-category').value;
+            const genderFilter = document.getElementById('filter-gender').value;
+            const priceFilter = document.getElementById('filter-price').value;
+            const sortBy = document.getElementById('sort-by').value;
+
+            filteredProducts = products.filter(product => {
+                if (searchTerm && !product.name.toLowerCase().includes(searchTerm)) return false;
+                if (categoryFilter !== 'all' && product.category !== categoryFilter) return false;
+                if (genderFilter !== 'all' && product.gender !== genderFilter && product.gender !== 'unisex') return false;
+                if (priceFilter !== 'all') {
+                    const [minPrice, maxPrice] = priceFilter.split('-').map(Number);
+                    if (product.price < minPrice || product.price > maxPrice) return false;
+                }
+                return true;
+            });
+
+            switch (sortBy) {
+                case 'price-asc': filteredProducts.sort((a, b) => a.price - b.price); break;
+                case 'price-desc': filteredProducts.sort((a, b) => b.price - a.price); break;
+                case 'name-asc': filteredProducts.sort((a, b) => a.name.localeCompare(b.name)); break;
+                default: filteredProducts.sort((a, b) => b.id - a.id);
+            }
+
+            currentPage = 1;
+            document.getElementById('clear-search').classList.toggle('hidden', !searchTerm);
+            renderProducts();
+            renderPagination();
+        }
+
+        // ===== RENDER SẢN PHẨM =====
+        function renderProducts() {
+            const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+            const endIndex = startIndex + PRODUCTS_PER_PAGE;
+            const productsToShow = filteredProducts.slice(startIndex, endIndex);
+
+            productCountElement.textContent = filteredProducts.length;
+
+            if (filteredProducts.length === 0) {
+                productGrid.style.display = 'none';
+                noResultsElement.classList.remove('hidden');
+                paginationContainer.innerHTML = '';
+                return;
+            } else {
+                productGrid.style.display = 'grid';
+                noResultsElement.classList.add('hidden');
+            }
+
+            let html = '';
+            productsToShow.forEach(product => {
+                html += `
+                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+                        <a href="chitiet.html?id=${product.id}" class="block">
+                            <div class="relative">
+                                <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover">
+                                ${product.badge ? `<div class="absolute top-2 right-2 bg-rose-600 text-white text-xs font-bold px-2 py-1 rounded-full">${product.badge}</div>` : ''}
+                            </div>
+                        </a>
+                        <div class="p-4">
+                            <a href="chitiet.html?id=${product.id}" class="block">
+                                <h3 class="font-bold text-gray-800 mb-1 hover:text-rose-600 transition-colors">${product.name}</h3>
+                            </a>
+                            <p class="text-sm text-gray-500 mb-2">${product.description}</p>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-amber-400">${renderStars(product.rating)}</div>
+                                <span class="text-gray-500 text-sm ml-2">(${product.reviews} đánh giá)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-rose-600 font-bold">${formatPrice(product.price)}đ</span>
+                                    ${product.oldPrice ? `<span class="text-gray-500 line-through text-sm ml-2">${formatPrice(product.oldPrice)}đ</span>` : ''}
+                                </div>
+                                <button class="add-to-cart text-white bg-gray-800 hover:bg-rose-600 px-3 py-1 rounded-full text-sm transition-bg"
+                                    data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            productGrid.innerHTML = html;
+            attachAddToCartEvents();
+        }
+
+        // ===== RENDER PHÂN TRANG =====
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
+            if (totalPages <= 1) { paginationContainer.innerHTML = ''; return; }
+
+            let html = `<button class="pagination-btn px-3 py-2 rounded-lg ${currentPage === 1 ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-200'}" ${currentPage === 1 ? 'disabled' : ''} data-page="${currentPage - 1}"><i class="fas fa-chevron-left"></i></button>`;
+
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<button class="pagination-btn px-3 py-2 rounded-lg ${i === currentPage ? 'bg-rose-600 text-white' : 'text-gray-700 hover:bg-gray-200'}" data-page="${i}">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<span class="px-2 text-gray-500">...</span>`;
+                }
+            }
+
+            html += `<button class="pagination-btn px-3 py-2 rounded-lg ${currentPage === totalPages ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-200'}" ${currentPage === totalPages ? 'disabled' : ''} data-page="${currentPage + 1}"><i class="fas fa-chevron-right"></i></button>`;
+
+            paginationContainer.innerHTML = html;
+
+            document.querySelectorAll('.pagination-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!btn.disabled) goToPage(parseInt(btn.dataset.page));
+                });
+            });
+        }
+
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
+            if (page < 1) page = 1;
+            if (page > totalPages) page = totalPages;
+            currentPage = page;
+            renderProducts();
+            renderPagination();
+            document.querySelector('#product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-category').value = 'all';
+            document.getElementById('filter-gender').value = 'all';
+            document.getElementById('filter-price').value = 'all';
+            document.getElementById('sort-by').value = 'latest';
+            filterProducts();
+        }
+
+        // ===== GIỎ HÀNG =====
+        function saveCart() { localStorage.setItem('hd_fashion_cart', JSON.stringify(cart)); }
+
+        function updateCart() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (cartCount) cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                if (emptyCartMessage) emptyCartMessage.classList.remove('hidden');
+                if (cartSummary) cartSummary.classList.add('hidden');
+                if (cartItemsContainer) cartItemsContainer.innerHTML = '';
+            } else {
+                if (emptyCartMessage) emptyCartMessage.classList.add('hidden');
+                if (cartSummary) cartSummary.classList.remove('hidden');
+
+                let itemsHTML = '';
+                let subtotal = 0;
+                cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                    const colorSizeText = (item.color && item.size) ? `<p class="text-xs text-gray-500">${item.color} / ${item.size}</p>` : '';
+                    itemsHTML += `
+                        <div class="cart-item flex justify-between items-start mb-4 pb-4 border-b border-gray-200" data-id="${item.id}">
+                            <div class="flex">
+                                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded mr-4">
+                                <div>
+                                    <h4 class="font-medium text-sm">${item.name}</h4>
+                                    ${colorSizeText}
+                                    <p class="text-rose-600 font-medium">${formatPrice(item.price)}đ</p>
+                                    <div class="flex items-center mt-1">
+                                        <button class="quantity-decrease text-gray-500 hover:text-rose-600 px-2 py-1"><i class="fas fa-minus text-xs"></i></button>
+                                        <span class="quantity mx-2 w-8 text-center">${item.quantity}</span>
+                                        <button class="quantity-increase text-gray-500 hover:text-rose-600 px-2 py-1"><i class="fas fa-plus text-xs"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="cart-item-remove text-gray-400 hover:text-red-600 p-1"><i class="fas fa-times"></i></button>
+                        </div>
+                    `;
+                });
+
+                if (cartItemsContainer) cartItemsContainer.innerHTML = itemsHTML;
+                if (document.getElementById('subtotal')) document.getElementById('subtotal').textContent = formatPrice(subtotal) + 'đ';
+                if (document.getElementById('total')) document.getElementById('total').textContent = formatPrice(subtotal) + 'đ';
+
+                document.querySelectorAll('.quantity-increase').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemId = e.target.closest('.cart-item').getAttribute('data-id');
+                        const item = cart.find(i => i.id === itemId);
+                        if (item) { item.quantity += 1; updateCart(); saveCart(); }
+                    });
+                });
+
+                document.querySelectorAll('.quantity-decrease').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemId = e.target.closest('.cart-item').getAttribute('data-id');
+                        const item = cart.find(i => i.id === itemId);
+                        if (item) {
+                            if (item.quantity > 1) { item.quantity -= 1; updateCart(); saveCart(); }
+                            else { removeFromCart(itemId); }
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.cart-item-remove').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemId = e.target.closest('.cart-item').getAttribute('data-id');
+                        removeFromCart(itemId);
+                    });
+                });
+            }
+        }
+
+        function removeFromCart(id) { cart = cart.filter(item => item.id !== id); updateCart(); saveCart(); }
+
+        function attachAddToCartEvents() {
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const productId = button.getAttribute('data-id');
+                    // Chuyển đến trang chi tiết để chọn màu/size
+                    window.location.href = `chitiet.html?id=${productId}`;
+                });
+            });
+        }
+
+        // ===== KHỞI TẠO =====
+        document.addEventListener('DOMContentLoaded', () => {
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+
+            const storedCart = localStorage.getItem('hd_fashion_cart');
+            if (storedCart) { cart = JSON.parse(storedCart); updateCart(); }
+
+            // Cập nhật khu vực đăng nhập/tài khoản
+            updateAuthArea();
+
+            if (cartButton && cartSidebar) {
+                cartButton.addEventListener('click', () => { cartSidebar.classList.remove('translate-x-full'); updateCart(); });
+            }
+
+            if (closeCartButton && cartSidebar) {
+                closeCartButton.addEventListener('click', () => cartSidebar.classList.add('translate-x-full'));
+            }
+
+            document.getElementById('search-input').addEventListener('input', filterProducts);
+            document.getElementById('filter-category').addEventListener('change', filterProducts);
+            document.getElementById('filter-gender').addEventListener('change', filterProducts);
+            document.getElementById('filter-price').addEventListener('change', filterProducts);
+            document.getElementById('sort-by').addEventListener('change', filterProducts);
+
+            document.getElementById('clear-search').addEventListener('click', () => {
+                document.getElementById('search-input').value = '';
+                filterProducts();
+            });
+
+            document.getElementById('reset-filters').addEventListener('click', resetFilters);
+
+            if (cartSummary) {
+                cartSummary.addEventListener('click', (event) => {
+                    if (event.target.closest('#checkout-button')) window.location.href = 'checkout.html';
+                });
+            }
+
+            filterProducts();
+        });
+
+        // Cập nhật khu vực tài khoản trong header
+        function updateAuthArea() {
+            const authArea = document.getElementById('auth-area');
+            if (!authArea) return;
+
+            const isLoggedIn = localStorage.getItem('user_logged_in') === 'true';
+            const userName = localStorage.getItem('user_name') || 'User';
+
+            if (isLoggedIn) {
+                const initial = userName.charAt(0).toUpperCase();
+                authArea.innerHTML = `
+                    <a href="taikhoan.html" class="flex items-center space-x-2 hover:opacity-80">
+                        <div class="w-8 h-8 bg-rose-600 rounded-full flex items-center justify-center text-white font-bold text-sm">${initial}</div>
+                        <span class="font-medium text-gray-700">${userName}</span>
+                    </a>
+                `;
+            } else {
+                authArea.innerHTML = `
+                    <a href="login.html" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-bg">Đăng nhập</a>
+                `;
+            }
+
+            // Cập nhật mobile menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) {
+                const loginLink = mobileMenu.querySelector('a[href="login.html"]');
+                if (loginLink && isLoggedIn) {
+                    loginLink.innerHTML = '<i class="fas fa-user mr-2"></i>Tài khoản của tôi';
+                    loginLink.href = 'taikhoan.html';
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

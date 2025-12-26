@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm sản phẩm - Admin HD Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sidebar {
+            width: 260px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar bg-gray-800 text-white fixed h-full z-40 overflow-y-auto">
+            <div class="p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-rose-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold">HD Fashion</h2>
+                        <p class="text-xs text-gray-400">Quản trị viên</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="p-4">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">Menu chính</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="admin-danhsach.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-box w-5"></i>
+                            <span class="ml-3">Danh sách sản phẩm</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-themsanpham.html"
+                            class="nav-item active flex items-center px-4 py-3 rounded-lg text-white">
+                            <i class="fas fa-plus-circle w-5"></i>
+                            <span class="ml-3">Thêm sản phẩm mới</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-donhang.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-shopping-bag w-5"></i>
+                            <span class="ml-3">Quản lý đơn hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-khachhang.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-user-friends w-5"></i>
+                            <span class="ml-3">Quản lý khách hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-nhanvien.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-users w-5"></i>
+                            <span class="ml-3">Quản lý nhân viên</span>
+                        </a>
+                    </li>
+                </ul>
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3 mt-6">Khác</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="sanpham.html" target="_blank"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-external-link-alt w-5"></i>
+                            <span class="ml-3">Xem trang người dùng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="logout()"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-sign-out-alt w-5"></i>
+                            <span class="ml-3">Đăng xuất</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 ml-[260px]">
+            <!-- Header -->
+            <header class="bg-white shadow-sm sticky top-0 z-30">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <h1 class="text-xl font-semibold text-gray-800" id="page-title">Thêm sản phẩm mới</h1>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Xin chào, <strong id="admin-name">Admin</strong></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="p-6">
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-800">
+                            <i class="fas fa-edit mr-2"></i><span id="form-title">Nhập thông tin sản phẩm</span>
+                        </h2>
+                        <p class="text-gray-500 text-sm mt-1">Điền đầy đủ thông tin sản phẩm vào form bên dưới</p>
+                    </div>
+
+                    <form id="product-form" class="p-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Cột trái -->
+                            <div class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Tên sản phẩm <span
+                                            class="text-red-500">*</span></label>
+                                    <input type="text" id="name" required placeholder="VD: Áo Thun Nam HD01"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Mã sản phẩm <span
+                                            class="text-red-500">*</span></label>
+                                    <input type="text" id="code" required placeholder="VD: HD01"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Loại sản phẩm <span
+                                                class="text-red-500">*</span></label>
+                                        <select id="category" required
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500">
+                                            <option value="">Chọn loại</option>
+                                            <option value="ao">Áo</option>
+                                            <option value="quan">Quần</option>
+                                            <option value="vay">Váy</option>
+                                            <option value="giay">Giày</option>
+                                            <option value="phukien">Phụ kiện</option>
+                                            <option value="bodobo">Bộ đồ</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Giới tính <span
+                                                class="text-red-500">*</span></label>
+                                        <select id="gender" required
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500">
+                                            <option value="">Chọn</option>
+                                            <option value="nam">Nam</option>
+                                            <option value="nu">Nữ</option>
+                                            <option value="unisex">Unisex</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Giá bán (VNĐ) <span
+                                                class="text-red-500">*</span></label>
+                                        <input type="number" id="price" required min="0" placeholder="VD: 299000"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Giá gốc (nếu
+                                            có)</label>
+                                        <input type="number" id="oldPrice" min="0" placeholder="VD: 399000"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Số lượng tồn kho <span
+                                            class="text-red-500">*</span></label>
+                                    <input type="number" id="stock" required min="0" placeholder="VD: 50"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                </div>
+                            </div>
+
+                            <!-- Cột phải -->
+                            <div class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">URL hình ảnh <span
+                                            class="text-red-500">*</span></label>
+                                    <input type="text" id="image" required placeholder="VD: images/sp1.jpg"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                    <div id="image-preview" class="mt-3 hidden">
+                                        <img id="preview-img" src="" alt="Preview"
+                                            class="w-32 h-32 object-cover rounded-lg border">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả ngắn <span
+                                            class="text-red-500">*</span></label>
+                                    <input type="text" id="description" required
+                                        placeholder="VD: Chất liệu cotton cao cấp, thoáng mát"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả chi tiết</label>
+                                    <textarea id="fullDescription" rows="3"
+                                        placeholder="Nhập mô tả chi tiết về sản phẩm..."
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent resize-none"></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Chất liệu</label>
+                                    <input type="text" id="material" placeholder="VD: Cotton 100%"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Kiểu dáng</label>
+                                        <input type="text" id="style" placeholder="VD: Bó sát, Bó rộng,..."
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Badge (nhãn)</label>
+                                        <input type="text" id="badge" placeholder="VD: Mới, -20%, Hot"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Size có sẵn (phân cách
+                                        bằng dấu phẩy)</label>
+                                    <input type="text" id="sizes" placeholder="VD: S, M, L, XL, XXL"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex justify-end space-x-3 mt-8 pt-6 border-t border-gray-200">
+                            <button type="button" onclick="resetForm()"
+                                class="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium">
+                                <i class="fas fa-redo mr-2"></i>Đặt lại
+                            </button>
+                            <a href="admin-danhsach.html"
+                                class="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium inline-flex items-center">
+                                <i class="fas fa-times mr-2"></i>Hủy bỏ
+                            </a>
+                            <button type="submit"
+                                class="px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-medium">
+                                <i class="fas fa-save mr-2"></i><span id="submit-text">Lưu sản phẩm</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg hidden">
+        <i class="fas fa-check-circle mr-2"></i><span id="toast-message">Lưu thành công!</span>
+    </div>
+
+    <script src="products-data.js"></script>
+    <script>
+        // Kiểm tra đăng nhập
+        if (localStorage.getItem('admin_logged_in') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        let editMode = false;
+        let editId = null;
+        let products = [];
+
+        // Load sản phẩm từ localStorage
+        function loadProducts() {
+            const saved = localStorage.getItem('admin_products');
+            products = saved ? JSON.parse(saved) : [...allProducts];
+        }
+
+        // Kiểm tra nếu đang ở chế độ sửa
+        function checkEditMode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+
+            if (id) {
+                editMode = true;
+                editId = parseInt(id);
+                document.getElementById('page-title').textContent = 'Sửa sản phẩm';
+                document.getElementById('form-title').textContent = 'Chỉnh sửa thông tin sản phẩm';
+                document.getElementById('submit-text').textContent = 'Cập nhật';
+
+                const product = products.find(p => p.id === editId);
+                if (product) {
+                    document.getElementById('name').value = product.name || '';
+                    document.getElementById('code').value = product.code || 'HD' + product.id;
+                    document.getElementById('category').value = product.category || '';
+                    document.getElementById('gender').value = product.gender || '';
+                    document.getElementById('price').value = product.price || '';
+                    document.getElementById('oldPrice').value = product.oldPrice || '';
+                    document.getElementById('stock').value = product.stock || 50;
+                    document.getElementById('image').value = product.image || '';
+                    document.getElementById('description').value = product.description || '';
+                    document.getElementById('fullDescription').value = product.fullDescription || '';
+                    document.getElementById('material').value = product.material || '';
+                    document.getElementById('style').value = product.style || '';
+                    document.getElementById('badge').value = product.badge || '';
+                    document.getElementById('sizes').value = (product.sizes || []).join(', ');
+
+                    // Show preview
+                    if (product.image) {
+                        document.getElementById('preview-img').src = product.image;
+                        document.getElementById('image-preview').classList.remove('hidden');
+                    }
+                }
+            }
+        }
+
+        // Preview hình ảnh
+        document.getElementById('image').addEventListener('input', function () {
+            const url = this.value;
+            if (url) {
+                document.getElementById('preview-img').src = url;
+                document.getElementById('image-preview').classList.remove('hidden');
+            } else {
+                document.getElementById('image-preview').classList.add('hidden');
+            }
+        });
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('product-form').reset();
+            document.getElementById('image-preview').classList.add('hidden');
+        }
+
+        // Submit form
+        document.getElementById('product-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const sizesInput = document.getElementById('sizes').value;
+            const sizes = sizesInput ? sizesInput.split(',').map(s => s.trim()).filter(s => s) : ['M', 'L', 'XL'];
+
+            const productData = {
+                name: document.getElementById('name').value.trim(),
+                code: document.getElementById('code').value.trim(),
+                category: document.getElementById('category').value,
+                gender: document.getElementById('gender').value,
+                price: parseInt(document.getElementById('price').value),
+                oldPrice: document.getElementById('oldPrice').value ? parseInt(document.getElementById('oldPrice').value) : null,
+                stock: parseInt(document.getElementById('stock').value) || 50,
+                image: document.getElementById('image').value.trim(),
+                images: [document.getElementById('image').value.trim()],
+                description: document.getElementById('description').value.trim(),
+                fullDescription: document.getElementById('fullDescription').value.trim(),
+                material: document.getElementById('material').value.trim() || 'Cotton',
+                style: document.getElementById('style').value.trim() || 'Regular Fit',
+                badge: document.getElementById('badge').value.trim() || null,
+                sizes: sizes,
+                colors: [{ name: 'Đen', code: '#000000' }, { name: 'Trắng', code: '#FFFFFF' }],
+                rating: 4,
+                reviews: 0,
+                occasion: 'Đi chơi, đi làm'
+            };
+
+            if (editMode && editId) {
+                // Cập nhật sản phẩm
+                const index = products.findIndex(p => p.id === editId);
+                if (index !== -1) {
+                    productData.id = editId;
+                    products[index] = productData;
+                }
+            } else {
+                // Thêm sản phẩm mới
+                const maxId = products.reduce((max, p) => Math.max(max, p.id), 0);
+                productData.id = maxId + 1;
+                products.push(productData);
+            }
+
+            // Lưu vào localStorage
+            localStorage.setItem('admin_products', JSON.stringify(products));
+
+            // Hiển thị thông báo
+            showToast(editMode ? 'Cập nhật sản phẩm thành công!' : 'Thêm sản phẩm thành công!');
+
+            // Chuyển về trang danh sách sau 1.5s
+            setTimeout(() => {
+                window.location.href = 'admin-danhsach.html';
+            }, 1500);
+        });
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // Đăng xuất
+        function logout() {
+            localStorage.removeItem('admin_logged_in');
+            localStorage.removeItem('admin_username');
+            window.location.href = 'login.html';
+        }
+
+        // Khởi tạo
+        loadProducts();
+        checkEditMode();
+        document.getElementById('admin-name').textContent = localStorage.getItem('admin_username') || 'Admin';
+    </script>
+</body>
+
+</html>

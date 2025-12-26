@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khuyến mãi - HD Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* font chữ */
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item-remove:hover {
+            color: #ef4444 !important;
+        }
+
+        .transition-bg {
+            transition: background-color 0.3s ease;
+        }
+
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold text-rose-600 flex items-center">
+                    <i class="fas fa-tshirt mr-2"></i>
+                    HD Fashion
+                </a>
+                <span class="ml-2 text-sm bg-rose-100 text-rose-800 px-2 py-1 rounded-full hidden md:block">Hải
+                    Dương</span>
+            </div>
+
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="font-medium text-gray-700 hover:text-rose-600 transition-bg">Trang chủ</a>
+                <a href="sanpham.html" class="font-medium text-gray-700 hover:text-rose-600 transition-bg">Sản phẩm</a>
+                <a href="bosuutap.html" class="font-medium text-gray-700 hover:text-rose-600 transition-bg">Bộ sưu
+                    tập</a>
+                <a href="khuyenmai.html" class="font-medium text-rose-600 transition-bg">Khuyến mãi</a>
+                <a href="lienhe.html" class="font-medium text-gray-700 hover:text-rose-600 transition-bg">Liên hệ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button class="relative" id="cart-button">
+                    <i class="fas fa-shopping-cart text-xl text-gray-700 hover:text-rose-600"></i>
+                    <span
+                        class="absolute -top-2 -right-2 bg-rose-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                        id="cart-count">0</span>
+                </button>
+                <div id="auth-area" class="hidden md:block">
+                    <!-- Will be updated by JavaScript -->
+                </div>
+                <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-white shadow-lg py-3 px-4" id="mobile-menu">
+            <a href="index.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Trang chủ</a>
+            <a href="sanpham.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Sản phẩm</a>
+            <a href="bosuutap.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Bộ sưu tập</a>
+            <a href="khuyenmai.html" class="block py-2 font-medium text-rose-600">Khuyến mãi</a>
+            <a href="lienhe.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Liên hệ</a>
+            <a href="login.html" class="block py-2 font-medium text-gray-700 hover:text-rose-600">Đăng nhập</a>
+        </div>
+    </header>
+
+    <main class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold text-center mb-12">Ưu đãi & Khuyến mãi đặc biệt</h1>
+            <p class="text-center text-gray-600 mb-12">Đừng bỏ lỡ cơ hội mua sắm thả ga với giá cực hời!</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div
+                    class="promo-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+                    <div class="relative">
+                        <img src="images/sale.jpg" alt="Giảm giá mùa hè" class="w-full h-64 object-cover">
+                        <span
+                            class="absolute top-4 left-4 bg-rose-600 text-white text-lg font-bold px-4 py-2 rounded-lg shadow-md">GIẢM
+                            50%</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2">Đại Tiệc Sale Mùa Hè</h3>
+                        <p class="text-gray-600 mb-4">Giảm giá lên đến 50% cho tất cả sản phẩm thuộc bộ sưu tập Xuân Hè
+                            2025. Nhanh tay săn ngay!</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>Kết thúc: 31/07/2025</span>
+                        </div>
+                        <a href="sanpham.html"
+                            class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2 rounded-full font-medium transition-bg">
+                            Mua ngay <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="promo-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+                    <div class="relative">
+                        <img src="images/freeship.png" alt="Miễn phí vận chuyển" class="w-full h-64 object-cover">
+                        <span
+                            class="absolute top-4 left-4 bg-blue-500 text-white text-lg font-bold px-4 py-2 rounded-lg shadow-md">FREESHIP</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2">Miễn Phí Vận Chuyển</h3>
+                        <p class="text-gray-600 mb-4">Miễn phí vận chuyển cho mọi đơn hàng trên 500.000đ trên toàn quốc.
+                            Áp dụng đến hết tháng này.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>Kết thúc: 30/06/2025</span>
+                        </div>
+                        <a href="sanpham.html"
+                            class="inline-block bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-full font-medium transition-bg">
+                            Mua sắm ngay <i class="fas fa-truck ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="promo-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+                    <div class="relative">
+                        <img src="images/uudai.jpg" alt="Tặng voucher" class="w-full h-64 object-cover">
+                        <span
+                            class="absolute top-4 left-4 bg-purple-600 text-white text-lg font-bold px-4 py-2 rounded-lg shadow-md">QUÀ
+                            TẶNG</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2">Ưu Đãi Khách Hàng Thân Thiết</h3>
+                        <p class="text-gray-600 mb-4">Tặng ngay voucher 100.000đ cho đơn hàng tiếp theo khi mua hàng từ
+                            1.000.000đ trở lên.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>Hiệu lực: Đến hết 31/12/2025</span>
+                        </div>
+                        <a href="login.html"
+                            class="inline-block bg-gray-800 hover:bg-gray-900 text-white px-5 py-2 rounded-full font-medium transition-bg">
+                            Đăng nhập để nhận <i class="fas fa-gift ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="promo-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+                    <div class="relative">
+                        <img src="images/saleaothun.jpg" alt="Mua 2 tặng 1" class="w-full h-64 object-cover">
+                        <span
+                            class="absolute top-4 left-4 bg-yellow-500 text-white text-lg font-bold px-4 py-2 rounded-lg shadow-md">MUA
+                            2 TẶNG 1</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2">Ưu Đãi Đặc Biệt Áo Thun</h3>
+                        <p class="text-gray-600 mb-4">Mua 2 áo thun bất kỳ, tặng ngay 1 áo thun cùng loại hoặc có giá
+                            trị thấp hơn. Chỉ áp dụng cho áo thun.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>Thời gian: 01/06 - 30/06/2025</span>
+                        </div>
+                        <a href="sanpham.html"
+                            class="inline-block bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-full font-medium transition-bg">
+                            Sản phẩm áp dụng <i class="fas fa-tags ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="promo-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+                    <div class="relative">
+                        <img src="images/flashsale.jpg" alt="Flash Sale" class="w-full h-64 object-cover">
+                        <span
+                            class="absolute top-4 left-4 bg-red-600 text-white text-lg font-bold px-4 py-2 rounded-lg shadow-md">FLASH
+                            SALE</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2">Flash Sale Cuối Tuần</h3>
+                        <p class="text-gray-600 mb-4">Giảm giá chớp nhoáng hàng trăm sản phẩm chỉ trong 2 ngày cuối tuần
+                            này. Số lượng có hạn!</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>Thời gian: 07/06 - 25/06/2025</span>
+                        </div>
+                        <a href="sanpham.html"
+                            class="inline-block bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-full font-medium transition-bg">
+                            Săn sale ngay <i class="fas fa-bolt ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-tshirt mr-2"></i>
+                        HD Fashion
+                    </h3>
+                    <p class="text-gray-400 mb-4">Thời trang cho mọi người - Phong cách cho riêng bạn</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/thanh.bui.671471" target="_blank"
+                            class="text-gray-400 hover:text-white text-xl transition-colors"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/buithanh6355/" target="_blank"
+                            class="text-gray-400 hover:text-white text-xl transition-colors"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@thanhbui4230" target="_blank"
+                            class="text-gray-400 hover:text-white text-xl transition-colors"><i
+                                class="fab fa-youtube"></i></a>
+                        <a href="https://www.tiktok.com/@thanhbui2124" target="_blank"
+                            class="text-gray-400 hover:text-white text-xl transition-colors"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liên Kết Nhanh</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Trang chủ</a>
+                        </li>
+                        <li><a href="sanpham.html" class="text-gray-400 hover:text-white transition-colors">Sản phẩm</a>
+                        </li>
+                        <li><a href="bosuutap.html" class="text-gray-400 hover:text-white transition-colors">Bộ sưu
+                                tập</a></li>
+                        <li><a href="khuyenmai.html" class="text-gray-400 hover:text-white transition-colors">Khuyến
+                                mãi</a></li>
+                        <li><a href="lienhe.html" class="text-gray-400 hover:text-white transition-colors">Liên hệ</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Chính Sách</h4>
+                    <ul class="space-y-2">
+                        <li><a href="chinhsach.html#bao-mat"
+                                class="text-gray-400 hover:text-white transition-colors">Chính sách bảo mật</a></li>
+                        <li><a href="chinhsach.html#doi-tra"
+                                class="text-gray-400 hover:text-white transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="chinhsach.html#dieu-khoan"
+                                class="text-gray-400 hover:text-white transition-colors">Điều khoản dịch vụ</a></li>
+                        <li><a href="chinhsach.html#huong-dan"
+                                class="text-gray-400 hover:text-white transition-colors">Hướng dẫn mua hàng</a></li>
+                        <li><a href="chinhsach.html#cau-hoi"
+                                class="text-gray-400 hover:text-white transition-colors">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liên Hệ</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Số 1, Đường Thanh Niên, TP. Hải Dương</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            <span>0220 123 4567</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>thanh212@hdfashion.vn</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>8:00 - 21:00 hàng ngày</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 HD Fashion. Bảo lưu mọi quyền.</p>
+                <div class="flex space-x-6">
+                    <img src="images/visa.jpg" alt="Visa" class="h-6">
+                    <img src="images/logocard.png" alt="Mastercard" class="h-6">
+                    <img src="images/shipcod.jpg" alt="COD" class="h-6">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-lg z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Giỏ hàng của bạn</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="mb-6">
+                <div class="text-center py-8 text-gray-500" id="empty-cart-message">
+                    <i class="fas fa-shopping-cart text-4xl mb-4 text-gray-300"></i>
+                    <p>Giỏ hàng của bạn đang trống</p>
+                </div>
+            </div>
+
+            <div id="cart-summary" class="border-t border-gray-200 pt-4 hidden">
+                <div class="flex justify-between mb-2">
+                    <span>Tạm tính:</span>
+                    <span id="subtotal">0đ</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span>Giảm giá:</span>
+                    <span id="discount">0đ</span>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                    <span>Tổng cộng:</span>
+                    <span id="total">0đ</span>
+                </div>
+                <button id="checkout-button"
+                    class="block bg-rose-600 hover:bg-rose-700 text-white text-center py-3 rounded-full mt-6 font-medium transition-bg">Thanh
+                    toán</button>
+                <a href="sanpham.html" class="block text-center text-gray-500 hover:text-gray-700 mt-2 text-sm">Tiếp tục
+                    mua sắm</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Chức năng giỏ hàng 
+        const cartButton = document.getElementById('cart-button');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCartButton = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartSummary = document.getElementById('cart-summary');
+        const cartCount = document.getElementById('cart-count');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const checkoutButton = document.getElementById('checkout-button');
+
+        let cart = [];
+
+        // Tải giỏ hàng từ localStorage khi tải trang
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedCart = localStorage.getItem('hd_fashion_cart');
+            if (storedCart) {
+                cart = JSON.parse(storedCart);
+                updateCart();
+            }
+            
+            // Cập nhật khu vực đăng nhập/tài khoản
+            updateAuthArea();
+        });
+
+        // Cập nhật khu vực tài khoản trong header
+        function updateAuthArea() {
+            const authArea = document.getElementById('auth-area');
+            if (!authArea) return;
+
+            const isLoggedIn = localStorage.getItem('user_logged_in') === 'true';
+            const userName = localStorage.getItem('user_name') || 'User';
+
+            if (isLoggedIn) {
+                const initial = userName.charAt(0).toUpperCase();
+                authArea.innerHTML = `
+                    <a href="taikhoan.html" class="flex items-center space-x-2 hover:opacity-80">
+                        <div class="w-8 h-8 bg-rose-600 rounded-full flex items-center justify-center text-white font-bold text-sm">${initial}</div>
+                        <span class="font-medium text-gray-700">${userName}</span>
+                    </a>
+                `;
+            } else {
+                authArea.innerHTML = `
+                    <a href="login.html" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-bg">Đăng nhập</a>
+                `;
+            }
+
+            // Cập nhật mobile menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) {
+                const loginLink = mobileMenu.querySelector('a[href="login.html"]');
+                if (loginLink && isLoggedIn) {
+                    loginLink.innerHTML = '<i class="fas fa-user mr-2"></i>Tài khoản của tôi';
+                    loginLink.href = 'taikhoan.html';
+                }
+            }
+        }
+
+        // Lưu giỏ hàng vào localStorage
+        function saveCart() {
+            localStorage.setItem('hd_fashion_cart', JSON.stringify(cart));
+        }
+
+        // Open/close cart
+        cartButton.addEventListener('click', () => {
+            cartSidebar.classList.remove('translate-x-full');
+        });
+
+        closeCartButton.addEventListener('click', () => {
+            cartSidebar.classList.add('translate-x-full');
+        });
+
+        // Checkout button functionality
+        checkoutButton.addEventListener('click', () => {
+            alert('Chuyển đến trang thanh toán!');
+            // window.location.href = 'checkout.html'; 
+        });
+
+        // Add to cart logic (kept for consistency, even if no buttons here)
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const id = button.getAttribute('data-id');
+                const name = button.getAttribute('data-name');
+                const price = parseInt(button.getAttribute('data-price'));
+                const image = button.getAttribute('data-image');
+
+                const existingItem = cart.find(item => item.id === id);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id,
+                        name,
+                        price,
+                        image,
+                        quantity: 1
+                    });
+                }
+
+                updateCart();
+                saveCart();
+
+                cartSidebar.classList.remove('translate-x-full');
+            });
+        });
+
+        // Update cart
+        function updateCart() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                cartSummary.classList.add('hidden');
+                cartItemsContainer.innerHTML = '';
+            } else {
+                emptyCartMessage.classList.add('hidden');
+                cartSummary.classList.remove('hidden');
+
+                let itemsHTML = '';
+                let subtotal = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+
+                    itemsHTML += `
+                        <div class="cart-item flex justify-between items-start mb-4 pb-4 border-b border-gray-200" data-id="${item.id}">
+                            <div class="flex">
+                                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded mr-4">
+                                <div>
+                                    <h4 class="font-medium">${item.name}</h4>
+                                    <p class="text-rose-600 font-medium">${formatPrice(item.price)}đ</p>
+                                    <div class="flex items-center mt-1">
+                                        <button class="quantity-decrease text-gray-500 hover:text-rose-600 px-2 py-1">
+                                            <i class="fas fa-minus text-xs"></i>
+                                        </button>
+                                        <span class="quantity mx-2 w-8 text-center">${item.quantity}</span>
+                                        <button class="quantity-increase text-gray-500 hover:text-rose-600 px-2 py-1">
+                                            <i class="fas fa-plus text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="cart-item-remove text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+
+                cartItemsContainer.innerHTML = itemsHTML;
+
+                document.getElementById('subtotal').textContent = formatPrice(subtotal) + 'đ';
+                document.getElementById('total').textContent = formatPrice(subtotal) + 'đ';
+
+                document.querySelectorAll('.quantity-increase').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemElement = e.target.closest('.cart-item');
+                        const itemId = itemElement.getAttribute('data-id');
+                        const item = cart.find(item => item.id === itemId);
+                        item.quantity += 1;
+                        updateCart();
+                        saveCart();
+                    });
+                });
+
+                document.querySelectorAll('.quantity-decrease').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemElement = e.target.closest('.cart-item');
+                        const itemId = itemElement.getAttribute('data-id');
+                        const item = cart.find(item => item.id === itemId);
+
+                        if (item.quantity > 1) {
+                            item.quantity -= 1;
+                            updateCart();
+                            saveCart();
+                        } else {
+                            removeFromCart(itemId);
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.cart-item-remove').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemElement = e.target.closest('.cart-item');
+                        const itemId = itemElement.getAttribute('data-id');
+                        removeFromCart(itemId);
+                    });
+                });
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+            saveCart();
+        }
+
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+    </script>
+</body>
+
+</html>

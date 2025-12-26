@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sản phẩm - Admin HD Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sidebar {
+            width: 260px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-collapsed {
+            width: 0;
+            margin-left: -260px;
+        }
+
+        .main-content {
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .table-row:hover {
+            background-color: #f9fafb;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar bg-gray-800 text-white fixed h-full z-40 overflow-y-auto">
+            <div class="p-4 border-b border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-rose-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold">HD Fashion</h2>
+                        <p class="text-xs text-gray-400">Quản trị viên</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="p-4">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">Menu chính</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="admin-danhsach.html"
+                            class="nav-item active flex items-center px-4 py-3 rounded-lg text-white">
+                            <i class="fas fa-box w-5"></i>
+                            <span class="ml-3">Danh sách sản phẩm</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-themsanpham.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-plus-circle w-5"></i>
+                            <span class="ml-3">Thêm sản phẩm mới</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-donhang.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-shopping-bag w-5"></i>
+                            <span class="ml-3">Quản lý đơn hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-khachhang.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-user-friends w-5"></i>
+                            <span class="ml-3">Quản lý khách hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-nhanvien.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-users w-5"></i>
+                            <span class="ml-3">Quản lý nhân viên</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3 mt-6">Khác</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="sanpham.html" target="_blank"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-external-link-alt w-5"></i>
+                            <span class="ml-3">Xem trang người dùng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="logout()"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-sign-out-alt w-5"></i>
+                            <span class="ml-3">Đăng xuất</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content flex-1 ml-[260px]">
+            <!-- Header -->
+            <header class="bg-white shadow-sm sticky top-0 z-30">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center">
+                        <button id="toggle-sidebar" class="text-gray-600 hover:text-gray-800 mr-4">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        <h1 class="text-xl font-semibold text-gray-800">Quản lý sản phẩm</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Xin chào, <strong id="admin-name">Admin</strong></span>
+                        <div class="w-10 h-10 bg-rose-600 rounded-full flex items-center justify-center text-white">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="p-6">
+                <!-- Thống kê -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-blue-500">
+                        <p class="text-gray-500 text-sm">Tổng sản phẩm</p>
+                        <p id="total-products" class="text-2xl font-bold text-gray-800">0</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-green-500">
+                        <p class="text-gray-500 text-sm">Áo</p>
+                        <p id="total-ao" class="text-2xl font-bold text-gray-800">0</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-yellow-500">
+                        <p class="text-gray-500 text-sm">Quần</p>
+                        <p id="total-quan" class="text-2xl font-bold text-gray-800">0</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-rose-500">
+                        <p class="text-gray-500 text-sm">Khác</p>
+                        <p id="total-khac" class="text-2xl font-bold text-gray-800">0</p>
+                    </div>
+                </div>
+
+                <!-- Bảng sản phẩm -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                            <h2 class="text-lg font-semibold text-gray-800">
+                                <i class="fas fa-list mr-2"></i>Danh sách sản phẩm
+                            </h2>
+                            <div class="flex items-center gap-3">
+                                <div class="relative">
+                                    <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm..."
+                                        class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent w-64">
+                                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                </div>
+                                <select id="filter-category"
+                                    class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-rose-500">
+                                    <option value="all">Tất cả loại</option>
+                                    <option value="ao">Áo</option>
+                                    <option value="quan">Quần</option>
+                                    <option value="vay">Váy</option>
+                                    <option value="giay">Giày</option>
+                                    <option value="phukien">Phụ kiện</option>
+                                    <option value="bodobo">Bộ đồ</option>
+                                </select>
+                                <a href="admin-themsanpham.html"
+                                    class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg flex items-center">
+                                    <i class="fas fa-plus mr-2"></i>Thêm mới
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        STT</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Hình ảnh</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Tên sản phẩm</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Mã SP</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Loại</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Giá</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Tồn kho</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Trạng thái</th>
+                                    <th
+                                        class="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body" class="divide-y divide-gray-200">
+                                <!-- Dữ liệu sẽ được render bằng JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="p-4 border-t border-gray-200 flex items-center justify-between">
+                        <p class="text-sm text-gray-600">Hiển thị <span id="showing-count">0</span> / <span
+                                id="total-count">0</span> sản phẩm</p>
+                        <div id="pagination" class="flex items-center space-x-2">
+                            <!-- Pagination buttons -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận xóa -->
+    <div id="delete-modal"
+        class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-trash-alt text-red-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Xác nhận xóa sản phẩm</h3>
+                <p class="text-gray-600 mb-6">Bạn có chắc chắn muốn xóa sản phẩm "<span id="delete-product-name"
+                        class="font-medium"></span>"? Hành động này không thể hoàn tác.</p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="closeDeleteModal()"
+                        class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Hủy
+                        bỏ</button>
+                    <button onclick="confirmDelete()"
+                        class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">Xóa sản phẩm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="products-data.js"></script>
+    <script>
+        // Kiểm tra đăng nhập
+        if (localStorage.getItem('admin_logged_in') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Biến
+        let products = [];
+        let filteredProducts = [];
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let deleteProductId = null;
+
+        // Load sản phẩm
+        function loadProducts() {
+            const savedProducts = localStorage.getItem('admin_products');
+            if (savedProducts) {
+                products = JSON.parse(savedProducts);
+            } else {
+                products = [...allProducts];
+                localStorage.setItem('admin_products', JSON.stringify(products));
+            }
+            filteredProducts = [...products];
+            updateStats();
+            renderTable();
+        }
+
+        // Cập nhật thống kê
+        function updateStats() {
+            document.getElementById('total-products').textContent = products.length;
+            document.getElementById('total-ao').textContent = products.filter(p => p.category === 'ao').length;
+            document.getElementById('total-quan').textContent = products.filter(p => p.category === 'quan').length;
+            document.getElementById('total-khac').textContent = products.filter(p => !['ao', 'quan'].includes(p.category)).length;
+        }
+
+        // Render bảng
+        function renderTable() {
+            const tbody = document.getElementById('product-table-body');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageProducts = filteredProducts.slice(startIndex, endIndex);
+
+            const categoryMap = { ao: 'Áo', quan: 'Quần', vay: 'Váy', giay: 'Giày', phukien: 'Phụ kiện', bodobo: 'Bộ đồ' };
+
+            let html = '';
+            if (pageProducts.length === 0) {
+                html = '<tr><td colspan="9" class="px-6 py-12 text-center text-gray-500"><i class="fas fa-box-open text-4xl mb-3 block"></i>Không tìm thấy sản phẩm nào</td></tr>';
+            } else {
+                pageProducts.forEach((product, index) => {
+                    html += `
+                        <tr class="table-row">
+                            <td class="px-6 py-4 text-sm text-gray-600">${startIndex + index + 1}</td>
+                            <td class="px-6 py-4">
+                                <img src="${product.image}" alt="${product.name}" class="w-12 h-12 object-cover rounded-lg">
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="font-medium text-gray-800">${product.name}</p>
+                                <p class="text-xs text-gray-500 truncate max-w-xs">${product.description}</p>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">${product.code || 'HD' + product.id}</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">${categoryMap[product.category] || product.category}</span></td>
+                            <td class="px-6 py-4 text-sm font-medium text-rose-600">${formatPrice(product.price)}đ</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">${product.stock || 50}</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Còn hàng</span></td>
+                            <td class="px-6 py-4 text-center">
+                                <div class="flex items-center justify-center space-x-2">
+                                    <a href="chitiet.html?id=${product.id}" target="_blank" class="p-2 text-blue-600 hover:bg-blue-50 rounded" title="Xem">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="admin-themsanpham.html?id=${product.id}" class="p-2 text-yellow-600 hover:bg-yellow-50 rounded" title="Sửa">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button onclick="showDeleteModal(${product.id}, '${product.name}')" class="p-2 text-red-600 hover:bg-red-50 rounded" title="Xóa">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+            tbody.innerHTML = html;
+
+            document.getElementById('showing-count').textContent = pageProducts.length;
+            document.getElementById('total-count').textContent = filteredProducts.length;
+            renderPagination();
+        }
+
+        // Render phân trang
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            if (totalPages <= 1) { pagination.innerHTML = ''; return; }
+
+            let html = `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1 rounded border ${currentPage === 1 ? 'text-gray-400 cursor-not-allowed' : 'hover:bg-gray-50'}"><i class="fas fa-chevron-left"></i></button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button onclick="goToPage(${i})" class="px-3 py-1 rounded border ${i === currentPage ? 'bg-rose-600 text-white' : 'hover:bg-gray-50'}">${i}</button>`;
+            }
+            html += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1 rounded border ${currentPage === totalPages ? 'text-gray-400 cursor-not-allowed' : 'hover:bg-gray-50'}"><i class="fas fa-chevron-right"></i></button>`;
+            pagination.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderTable();
+        }
+
+        // Tìm kiếm và lọc
+        function applyFilters() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const category = document.getElementById('filter-category').value;
+
+            filteredProducts = products.filter(p => {
+                const matchSearch = p.name.toLowerCase().includes(searchTerm);
+                const matchCategory = category === 'all' || p.category === category;
+                return matchSearch && matchCategory;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Modal xóa
+        function showDeleteModal(id, name) {
+            deleteProductId = id;
+            document.getElementById('delete-product-name').textContent = name;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').classList.add('hidden');
+            deleteProductId = null;
+        }
+
+        function confirmDelete() {
+            if (deleteProductId) {
+                products = products.filter(p => p.id !== deleteProductId);
+                localStorage.setItem('admin_products', JSON.stringify(products));
+                filteredProducts = [...products];
+                updateStats();
+                renderTable();
+                closeDeleteModal();
+            }
+        }
+
+        // Đăng xuất
+        function logout() {
+            localStorage.removeItem('admin_logged_in');
+            localStorage.removeItem('admin_username');
+            window.location.href = 'login.html';
+        }
+
+        // Toggle sidebar
+        document.getElementById('toggle-sidebar').addEventListener('click', function () {
+            document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
+            document.querySelector('.main-content').classList.toggle('ml-0');
+            document.querySelector('.main-content').classList.toggle('ml-[260px]');
+        });
+
+        // Event listeners
+        document.getElementById('search-input').addEventListener('input', applyFilters);
+        document.getElementById('filter-category').addEventListener('change', applyFilters);
+
+        // Khởi tạo
+        loadProducts();
+        document.getElementById('admin-name').textContent = localStorage.getItem('admin_username') || 'Admin';
+    </script>
+</body>
+
+</html>

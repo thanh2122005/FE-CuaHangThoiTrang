@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản của tôi - HD Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        .tab-btn.active {
+            background-color: #e11d48;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-rose-600 flex items-center">
+                <i class="fas fa-tshirt mr-2"></i>HD Fashion
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="font-medium text-gray-700 hover:text-rose-600">Trang chủ</a>
+                <a href="sanpham.html" class="font-medium text-gray-700 hover:text-rose-600">Sản phẩm</a>
+                <a href="bosuutap.html" class="font-medium text-gray-700 hover:text-rose-600">Bộ sưu tập</a>
+                <a href="khuyenmai.html" class="font-medium text-gray-700 hover:text-rose-600">Khuyến mãi</a>
+                <a href="lienhe.html" class="font-medium text-gray-700 hover:text-rose-600">Liên hệ</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="giohang.html" class="relative">
+                    <i class="fas fa-shopping-cart text-xl text-gray-700 hover:text-rose-600"></i>
+                    <span
+                        class="absolute -top-2 -right-2 bg-rose-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                        id="cart-count">0</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-rose-600 rounded-full flex items-center justify-center text-white font-bold"
+                        id="user-avatar">U</div>
+                    <span class="font-medium text-gray-700" id="header-user-name">User</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-6 text-sm">
+                    <ol class="flex items-center space-x-2 text-gray-500">
+                        <li><a href="index.html" class="hover:text-rose-600">Trang chủ</a></li>
+                        <li><i class="fas fa-chevron-right text-xs mx-1"></i></li>
+                        <li class="text-rose-600 font-medium">Tài khoản của tôi</li>
+                    </ol>
+                </nav>
+
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- Sidebar -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                            <!-- User Info -->
+                            <div class="p-6 border-b text-center">
+                                <div class="w-20 h-20 bg-rose-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-3"
+                                    id="sidebar-avatar">U</div>
+                                <h3 class="font-bold text-lg text-gray-800" id="sidebar-name">Người dùng</h3>
+                                <p class="text-sm text-gray-500" id="sidebar-email">email@example.com</p>
+                            </div>
+                            <!-- Menu -->
+                            <div class="p-4">
+                                <button
+                                    class="tab-btn active w-full text-left px-4 py-3 rounded-lg flex items-center mb-2"
+                                    data-tab="profile">
+                                    <i class="fas fa-user w-5"></i>
+                                    <span class="ml-3">Thông tin cá nhân</span>
+                                </button>
+                                <button
+                                    class="tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center mb-2 hover:bg-gray-100"
+                                    data-tab="orders">
+                                    <i class="fas fa-shopping-bag w-5"></i>
+                                    <span class="ml-3">Đơn hàng của tôi</span>
+                                </button>
+                                <button
+                                    class="tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center mb-2 hover:bg-gray-100"
+                                    data-tab="address">
+                                    <i class="fas fa-map-marker-alt w-5"></i>
+                                    <span class="ml-3">Sổ địa chỉ</span>
+                                </button>
+                                <button
+                                    class="tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center mb-2 hover:bg-gray-100"
+                                    data-tab="password">
+                                    <i class="fas fa-lock w-5"></i>
+                                    <span class="ml-3">Đổi mật khẩu</span>
+                                </button>
+                                <hr class="my-3">
+                                <button onclick="logout()"
+                                    class="w-full text-left px-4 py-3 rounded-lg flex items-center text-red-600 hover:bg-red-50">
+                                    <i class="fas fa-sign-out-alt w-5"></i>
+                                    <span class="ml-3">Đăng xuất</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="lg:col-span-3">
+                        <!-- Thông tin cá nhân -->
+                        <div id="tab-profile" class="tab-content active">
+                            <div class="bg-white rounded-xl shadow-sm p-6">
+                                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                                    <i class="fas fa-user mr-2 text-rose-600"></i>Thông tin cá nhân
+                                </h2>
+                                <form id="profile-form" class="space-y-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Họ và tên <span
+                                                    class="text-red-500">*</span></label>
+                                            <input type="text" id="edit-fullname"
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                                                required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Email <span
+                                                    class="text-red-500">*</span></label>
+                                            <input type="email" id="edit-email"
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                                                required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Số điện
+                                                thoại</label>
+                                            <input type="tel" id="edit-phone" placeholder="0901234567"
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Ngày
+                                                sinh</label>
+                                            <input type="date" id="edit-birthday"
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Giới
+                                                tính</label>
+                                            <select id="edit-gender"
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500">
+                                                <option value="">Chọn giới tính</option>
+                                                <option value="male">Nam</option>
+                                                <option value="female">Nữ</option>
+                                                <option value="other">Khác</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button type="submit"
+                                            class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-8 rounded-full">
+                                            <i class="fas fa-save mr-2"></i>Lưu thay đổi
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Đơn hàng của tôi -->
+                        <div id="tab-orders" class="tab-content">
+                            <div class="bg-white rounded-xl shadow-sm p-6">
+                                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                                    <i class="fas fa-shopping-bag mr-2 text-rose-600"></i>Đơn hàng của tôi
+                                </h2>
+                                <div id="orders-list">
+                                    <!-- Orders will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sổ địa chỉ -->
+                        <div id="tab-address" class="tab-content">
+                            <div class="bg-white rounded-xl shadow-sm p-6">
+                                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                                    <i class="fas fa-map-marker-alt mr-2 text-rose-600"></i>Sổ địa chỉ
+                                </h2>
+                                <form id="address-form" class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Địa chỉ chi
+                                            tiết</label>
+                                        <input type="text" id="edit-address" placeholder="Số nhà, đường, phường/xã"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label
+                                                class="block text-sm font-medium text-gray-700 mb-2">Quận/Huyện</label>
+                                            <input type="text" id="edit-district" placeholder="Quận/Huyện"
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Tỉnh/Thành
+                                                phố</label>
+                                            <input type="text" id="edit-city" placeholder="Tỉnh/Thành phố"
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button type="submit"
+                                            class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-8 rounded-full">
+                                            <i class="fas fa-save mr-2"></i>Lưu địa chỉ
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Đổi mật khẩu -->
+                        <div id="tab-password" class="tab-content">
+                            <div class="bg-white rounded-xl shadow-sm p-6">
+                                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                                    <i class="fas fa-lock mr-2 text-rose-600"></i>Đổi mật khẩu
+                                </h2>
+                                <form id="password-form" class="space-y-6 max-w-md">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu hiện tại
+                                            <span class="text-red-500">*</span></label>
+                                        <input type="password" id="current-password"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                                            required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu mới <span
+                                                class="text-red-500">*</span></label>
+                                        <input type="password" id="new-password"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                                            required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Xác nhận mật khẩu
+                                            mới <span class="text-red-500">*</span></label>
+                                        <input type="password" id="confirm-new-password"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                                            required>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button type="submit"
+                                            class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-8 rounded-full">
+                                            <i class="fas fa-key mr-2"></i>Đổi mật khẩu
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center text-gray-500">
+                <p>© 2025 HD Fashion. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast"
+        class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toast-message">Thành công!</span>
+    </div>
+
+    <script>
+        // Kiểm tra đăng nhập
+        if (localStorage.getItem('user_logged_in') !== 'true') {
+            alert('Vui lòng đăng nhập để truy cập trang này.');
+            window.location.href = 'login.html';
+        }
+
+        let currentUser = null;
+
+        // Load thông tin người dùng
+        function loadUserInfo() {
+            const userId = parseInt(localStorage.getItem('user_id'));
+            const customers = JSON.parse(localStorage.getItem('admin_customers') || '[]');
+            currentUser = customers.find(c => c.id === userId);
+
+            if (!currentUser) {
+                alert('Không tìm thấy thông tin tài khoản.');
+                logout();
+                return;
+            }
+
+            // Cập nhật UI
+            const initial = currentUser.fullname.charAt(0).toUpperCase();
+            document.getElementById('user-avatar').textContent = initial;
+            document.getElementById('sidebar-avatar').textContent = initial;
+            document.getElementById('header-user-name').textContent = currentUser.fullname;
+            document.getElementById('sidebar-name').textContent = currentUser.fullname;
+            document.getElementById('sidebar-email').textContent = currentUser.email;
+
+            // Fill form
+            document.getElementById('edit-fullname').value = currentUser.fullname || '';
+            document.getElementById('edit-email').value = currentUser.email || '';
+            document.getElementById('edit-phone').value = currentUser.phone || '';
+            document.getElementById('edit-birthday').value = currentUser.birthday || '';
+            document.getElementById('edit-gender').value = currentUser.gender || '';
+            document.getElementById('edit-address').value = currentUser.address || '';
+            document.getElementById('edit-district').value = currentUser.district || '';
+            document.getElementById('edit-city').value = currentUser.city || '';
+
+            loadOrders();
+        }
+
+        // Load đơn hàng
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('admin_orders') || '[]');
+            const userOrders = orders.filter(o => o.email === currentUser.email || o.phone === currentUser.phone);
+            const ordersList = document.getElementById('orders-list');
+
+            if (userOrders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <i class="fas fa-shopping-bag text-5xl mb-4 text-gray-300"></i>
+                        <p>Bạn chưa có đơn hàng nào</p>
+                        <a href="sanpham.html" class="inline-block mt-4 text-rose-600 hover:underline">Mua sắm ngay</a>
+                    </div>
+                `;
+            } else {
+                ordersList.innerHTML = userOrders.map(order => `
+                    <div class="border rounded-lg p-4 mb-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <span class="font-bold text-rose-600">${order.id}</span>
+                                <span class="text-gray-500 text-sm ml-2">${formatDate(order.date)}</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium ${getStatusClass(order.status)}">
+                                ${getStatusText(order.status)}
+                            </span>
+                        </div>
+                        <div class="text-sm text-gray-600 mb-2">
+                            ${order.items.map(i => `${i.name} x${i.quantity}`).join(', ')}
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">${formatPrice(order.total)}đ</span>
+                            <span class="text-sm text-gray-500">${order.paymentMethod}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const tab = this.dataset.tab;
+                if (!tab) return;
+
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+                this.classList.add('active');
+                document.getElementById('tab-' + tab).classList.add('active');
+            });
+        });
+
+        // Cập nhật thông tin cá nhân
+        document.getElementById('profile-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const customers = JSON.parse(localStorage.getItem('admin_customers') || '[]');
+            const index = customers.findIndex(c => c.id === currentUser.id);
+
+            if (index !== -1) {
+                customers[index].fullname = document.getElementById('edit-fullname').value;
+                customers[index].email = document.getElementById('edit-email').value;
+                customers[index].phone = document.getElementById('edit-phone').value;
+                customers[index].birthday = document.getElementById('edit-birthday').value;
+                customers[index].gender = document.getElementById('edit-gender').value;
+
+                localStorage.setItem('admin_customers', JSON.stringify(customers));
+                localStorage.setItem('user_name', customers[index].fullname);
+                localStorage.setItem('user_email', customers[index].email);
+
+                showToast('Cập nhật thông tin thành công!');
+                loadUserInfo();
+            }
+        });
+
+        // Cập nhật địa chỉ
+        document.getElementById('address-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const customers = JSON.parse(localStorage.getItem('admin_customers') || '[]');
+            const index = customers.findIndex(c => c.id === currentUser.id);
+
+            if (index !== -1) {
+                customers[index].address = document.getElementById('edit-address').value;
+                customers[index].district = document.getElementById('edit-district').value;
+                customers[index].city = document.getElementById('edit-city').value;
+
+                localStorage.setItem('admin_customers', JSON.stringify(customers));
+                showToast('Cập nhật địa chỉ thành công!');
+                loadUserInfo();
+            }
+        });
+
+        // Đổi mật khẩu
+        document.getElementById('password-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const currentPass = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirmPass = document.getElementById('confirm-new-password').value;
+
+            if (currentPass !== currentUser.password) {
+                alert('Mật khẩu hiện tại không đúng!');
+                return;
+            }
+
+            if (newPass.length < 6) {
+                alert('Mật khẩu mới phải có ít nhất 6 ký tự!');
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                alert('Xác nhận mật khẩu không khớp!');
+                return;
+            }
+
+            const customers = JSON.parse(localStorage.getItem('admin_customers') || '[]');
+            const index = customers.findIndex(c => c.id === currentUser.id);
+
+            if (index !== -1) {
+                customers[index].password = newPass;
+                localStorage.setItem('admin_customers', JSON.stringify(customers));
+                showToast('Đổi mật khẩu thành công!');
+                this.reset();
+                loadUserInfo();
+            }
+        });
+
+        // Helper functions
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('vi-VN');
+        }
+
+        function getStatusClass(status) {
+            const classes = {
+                'pending': 'bg-yellow-100 text-yellow-800',
+                'confirmed': 'bg-blue-100 text-blue-800',
+                'shipping': 'bg-indigo-100 text-indigo-800',
+                'completed': 'bg-green-100 text-green-800',
+                'cancelled': 'bg-red-100 text-red-800'
+            };
+            return classes[status] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getStatusText(status) {
+            const texts = {
+                'pending': 'Chờ xác nhận',
+                'confirmed': 'Đã xác nhận',
+                'shipping': 'Đang giao',
+                'completed': 'Hoàn thành',
+                'cancelled': 'Đã hủy'
+            };
+            return texts[status] || status;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('user_logged_in');
+            localStorage.removeItem('user_id');
+            localStorage.removeItem('user_name');
+            localStorage.removeItem('user_email');
+            window.location.href = 'index.html';
+        }
+
+        // Load cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('hd_fashion_cart') || '[]');
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // Init
+        loadUserInfo();
+        updateCartCount();
+    </script>
+</body>
+
+</html>

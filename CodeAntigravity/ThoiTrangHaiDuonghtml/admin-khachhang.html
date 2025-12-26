@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý khách hàng - HD Fashion Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left: 3px solid #fff;
+        }
+
+        .status-active {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-locked {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-gray-800 to-gray-900 text-white flex-shrink-0">
+            <div class="p-6">
+                <a href="index.html" class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-tshirt mr-2 text-rose-500"></i>
+                    HD Fashion
+                </a>
+                <p class="text-gray-400 text-sm mt-1">Bảng điều khiển Admin</p>
+            </div>
+            <nav class="mt-6 px-4">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">Quản lý</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="admin-danhsach.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-box w-5"></i>
+                            <span class="ml-3">Danh sách sản phẩm</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-themsanpham.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-plus-circle w-5"></i>
+                            <span class="ml-3">Thêm sản phẩm mới</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-donhang.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-shopping-bag w-5"></i>
+                            <span class="ml-3">Quản lý đơn hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-khachhang.html"
+                            class="nav-item active flex items-center px-4 py-3 rounded-lg text-white">
+                            <i class="fas fa-user-friends w-5"></i>
+                            <span class="ml-3">Quản lý khách hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-nhanvien.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-users w-5"></i>
+                            <span class="ml-3">Quản lý nhân viên</span>
+                        </a>
+                    </li>
+                </ul>
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3 mt-6">Khác</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="index.html"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-home w-5"></i>
+                            <span class="ml-3">Về trang chủ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="logout()"
+                            class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-sign-out-alt w-5"></i>
+                            <span class="ml-3">Đăng xuất</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Quản lý khách hàng</h1>
+                    <p class="text-gray-600">Xem và quản lý tài khoản khách hàng đã đăng ký</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Xin chào, <strong id="admin-name">Admin</strong></span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=e11d48&color=fff"
+                        class="w-10 h-10 rounded-full">
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-500">Tổng khách hàng</p>
+                            <p class="text-2xl font-bold text-gray-800" id="total-customers">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600">
+                            <i class="fas fa-user-check text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-500">Đang hoạt động</p>
+                            <p class="text-2xl font-bold text-gray-800" id="active-customers">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-red-100 text-red-600">
+                            <i class="fas fa-user-lock text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-500">Đã khóa</p>
+                            <p class="text-2xl font-bold text-gray-800" id="locked-customers">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Search -->
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <div class="flex-1 min-w-[200px]">
+                        <input type="text" id="search-input" placeholder="Tìm theo tên, email, SĐT..."
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <select id="filter-status"
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="locked">Đã khóa</option>
+                        </select>
+                    </div>
+                    <button onclick="applyFilters()"
+                        class="px-6 py-2 bg-rose-600 text-white rounded-lg hover:bg-rose-700 transition">
+                        <i class="fas fa-search mr-2"></i>Tìm kiếm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Customers Table -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Danh sách khách hàng (<span
+                            id="total-count">0</span>)</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Họ tên</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">SĐT</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ngày đăng ký
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Trạng thái
+                                </th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Thao tác
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="customers-table" class="divide-y divide-gray-200">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200">
+                    <div id="pagination" class="flex justify-center space-x-2"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- View Customer Modal -->
+    <div id="view-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl max-w-lg w-full mx-4">
+            <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">Thông tin khách hàng</h3>
+                <button onclick="closeViewModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6" id="view-modal-content">
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-6">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-times text-red-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Xác nhận xóa tài khoản</h3>
+                <p class="text-gray-600 mb-6">Bạn có chắc chắn muốn xóa tài khoản "<span id="delete-customer-name"
+                        class="font-medium"></span>"?</p>
+                <div class="flex space-x-3">
+                    <button onclick="closeDeleteModal()"
+                        class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Hủy bỏ</button>
+                    <button onclick="confirmDelete()"
+                        class="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">Xóa tài
+                        khoản</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast"
+        class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toast-message">Thành công!</span>
+    </div>
+
+    <script>
+        // Kiểm tra đăng nhập
+        if (localStorage.getItem('admin_logged_in') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Hiển thị tên admin
+        const adminName = localStorage.getItem('admin_username') || 'Admin';
+        document.getElementById('admin-name').textContent = adminName;
+
+        // Dữ liệu khách hàng mẫu
+        const sampleCustomers = [
+            {
+                id: 1,
+                fullname: 'Nguyễn Thị Anh',
+                email: 'anh.nguyen@email.com',
+                password: '123456',
+                phone: '0901234567',
+                address: '123 Đường Trần Hưng Đạo, TP. Hải Dương',
+                createdAt: '2025-12-20',
+                status: 'active'
+            },
+            {
+                id: 2,
+                fullname: 'Trần Văn Bình',
+                email: 'binh.tran@email.com',
+                password: '123456',
+                phone: '0912345678',
+                address: '456 Đường Lê Lợi, TP. Hải Dương',
+                createdAt: '2025-12-21',
+                status: 'active'
+            }
+        ];
+
+        // Biến
+        let customers = [];
+        let filteredCustomers = [];
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let deleteCustomerId = null;
+
+        // Load khách hàng
+        function loadCustomers() {
+            const saved = localStorage.getItem('admin_customers');
+            if (saved) {
+                customers = JSON.parse(saved);
+            } else {
+                customers = [...sampleCustomers];
+                localStorage.setItem('admin_customers', JSON.stringify(customers));
+            }
+            filteredCustomers = [...customers];
+            updateStats();
+            renderTable();
+        }
+
+        // Cập nhật thống kê
+        function updateStats() {
+            document.getElementById('total-customers').textContent = customers.length;
+            document.getElementById('active-customers').textContent = customers.filter(c => c.status === 'active').length;
+            document.getElementById('locked-customers').textContent = customers.filter(c => c.status === 'locked').length;
+        }
+
+        // Render bảng
+        function renderTable() {
+            const tbody = document.getElementById('customers-table');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const customersToShow = filteredCustomers.slice(start, end);
+
+            if (customersToShow.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-12 text-center text-gray-500"><i class="fas fa-users text-4xl mb-3 block"></i>Chưa có khách hàng nào</td></tr>';
+            } else {
+                tbody.innerHTML = customersToShow.map(c => `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium">#${c.id}</td>
+                        <td class="px-6 py-4 font-medium text-gray-800">${c.fullname}</td>
+                        <td class="px-6 py-4 text-blue-600">${c.email}</td>
+                        <td class="px-6 py-4">${c.phone || 'Chưa cập nhật'}</td>
+                        <td class="px-6 py-4">${formatDate(c.createdAt)}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium ${c.status === 'active' ? 'status-active' : 'status-locked'}">
+                                ${c.status === 'active' ? 'Hoạt động' : 'Đã khóa'}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button onclick="viewCustomer(${c.id})" class="text-blue-600 hover:text-blue-800 mx-1" title="Xem chi tiết">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button onclick="toggleStatus(${c.id})" class="text-${c.status === 'active' ? 'yellow' : 'green'}-600 hover:text-${c.status === 'active' ? 'yellow' : 'green'}-800 mx-1" title="${c.status === 'active' ? 'Khóa tài khoản' : 'Mở khóa'}">
+                                <i class="fas fa-${c.status === 'active' ? 'lock' : 'unlock'}"></i>
+                            </button>
+                            <button onclick="showDeleteModal(${c.id}, '${c.fullname}')" class="text-red-600 hover:text-red-800 mx-1" title="Xóa tài khoản">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            document.getElementById('total-count').textContent = filteredCustomers.length;
+            renderPagination();
+        }
+
+        // Phân trang
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredCustomers.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            if (totalPages <= 1) { pagination.innerHTML = ''; return; }
+
+            let html = `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1 rounded border ${currentPage === 1 ? 'text-gray-400 cursor-not-allowed' : 'hover:bg-gray-50'}"><i class="fas fa-chevron-left"></i></button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button onclick="goToPage(${i})" class="px-3 py-1 rounded border ${i === currentPage ? 'bg-rose-600 text-white' : 'hover:bg-gray-50'}">${i}</button>`;
+            }
+            html += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1 rounded border ${currentPage === totalPages ? 'text-gray-400 cursor-not-allowed' : 'hover:bg-gray-50'}"><i class="fas fa-chevron-right"></i></button>`;
+            pagination.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredCustomers.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderTable();
+        }
+
+        // Lọc
+        function applyFilters() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const status = document.getElementById('filter-status').value;
+
+            filteredCustomers = customers.filter(c => {
+                const matchSearch = c.fullname.toLowerCase().includes(searchTerm) ||
+                    c.email.toLowerCase().includes(searchTerm) ||
+                    (c.phone && c.phone.includes(searchTerm));
+                const matchStatus = status === 'all' || c.status === status;
+                return matchSearch && matchStatus;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Xem chi tiết
+        function viewCustomer(id) {
+            const customer = customers.find(c => c.id === id);
+            if (!customer) return;
+
+            document.getElementById('view-modal-content').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center text-rose-600 text-2xl font-bold">
+                            ${customer.fullname.charAt(0).toUpperCase()}
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xl font-bold text-gray-800">${customer.fullname}</h4>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium ${customer.status === 'active' ? 'status-active' : 'status-locked'}">
+                                ${customer.status === 'active' ? 'Hoạt động' : 'Đã khóa'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t">
+                        <div>
+                            <p class="text-sm text-gray-500">ID</p>
+                            <p class="font-medium">#${customer.id}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Ngày đăng ký</p>
+                            <p class="font-medium">${formatDate(customer.createdAt)}</p>
+                        </div>
+                        <div class="col-span-2">
+                            <p class="text-sm text-gray-500">Email</p>
+                            <p class="font-medium text-blue-600">${customer.email}</p>
+                        </div>
+                        <div class="col-span-2">
+                            <p class="text-sm text-gray-500">Số điện thoại</p>
+                            <p class="font-medium">${customer.phone || 'Chưa cập nhật'}</p>
+                        </div>
+                        <div class="col-span-2">
+                            <p class="text-sm text-gray-500">Địa chỉ</p>
+                            <p class="font-medium">${customer.address || 'Chưa cập nhật'}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('view-modal').classList.remove('hidden');
+        }
+
+        function closeViewModal() {
+            document.getElementById('view-modal').classList.add('hidden');
+        }
+
+        // Khóa/Mở khóa tài khoản
+        function toggleStatus(id) {
+            const index = customers.findIndex(c => c.id === id);
+            if (index !== -1) {
+                customers[index].status = customers[index].status === 'active' ? 'locked' : 'active';
+                localStorage.setItem('admin_customers', JSON.stringify(customers));
+                updateStats();
+                applyFilters();
+                showToast(customers[index].status === 'active' ? 'Đã mở khóa tài khoản!' : 'Đã khóa tài khoản!');
+            }
+        }
+
+        // Xóa tài khoản
+        function showDeleteModal(id, name) {
+            deleteCustomerId = id;
+            document.getElementById('delete-customer-name').textContent = name;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').classList.add('hidden');
+            deleteCustomerId = null;
+        }
+
+        function confirmDelete() {
+            if (deleteCustomerId) {
+                customers = customers.filter(c => c.id !== deleteCustomerId);
+                localStorage.setItem('admin_customers', JSON.stringify(customers));
+                updateStats();
+                applyFilters();
+                closeDeleteModal();
+                showToast('Đã xóa tài khoản thành công!');
+            }
+        }
+
+        // Helper functions
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('vi-VN');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('admin_logged_in');
+            localStorage.removeItem('admin_username');
+            window.location.href = 'login.html';
+        }
+
+        // Event listeners
+        document.getElementById('search-input').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') applyFilters();
+        });
+        document.getElementById('filter-status').addEventListener('change', applyFilters);
+
+        // Khởi tạo
+        loadCustomers();
+    </script>
+</body>
+
+</html>

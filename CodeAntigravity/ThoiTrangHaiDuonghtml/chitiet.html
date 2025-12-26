@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - HD Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .thumbnail-item {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .thumbnail-item:hover,
+        .thumbnail-item.active {
+            opacity: 1;
+            border-color: #e11d48;
+        }
+
+        .size-btn {
+            transition: all 0.2s ease;
+        }
+
+        .size-btn:hover:not(:disabled),
+        .size-btn.selected {
+            background-color: #e11d48;
+            color: white;
+            border-color: #e11d48;
+        }
+
+        .size-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .color-btn.selected {
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #e11d48;
+        }
+
+        .tab-btn.active {
+            border-bottom: 2px solid #e11d48;
+            color: #e11d48;
+        }
+
+        .main-image {
+            transition: transform 0.3s ease;
+        }
+
+        .main-image:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-rose-600 flex items-center">
+                <i class="fas fa-tshirt mr-2"></i>HD Fashion
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="font-medium text-gray-700 hover:text-rose-600">Trang chủ</a>
+                <a href="sanpham.html" class="font-medium text-rose-600">Sản phẩm</a>
+                <a href="bosuutap.html" class="font-medium text-gray-700 hover:text-rose-600">Bộ sưu tập</a>
+                <a href="lienhe.html" class="font-medium text-gray-700 hover:text-rose-600">Liên hệ</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button class="relative" id="cart-button">
+                    <i class="fas fa-shopping-cart text-xl text-gray-700 hover:text-rose-600"></i>
+                    <span
+                        class="absolute -top-2 -right-2 bg-rose-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                        id="cart-count">0</span>
+                </button>
+                <div id="auth-area" class="hidden md:block">
+                    <!-- Will be updated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-8">
+        <div class="container mx-auto px-4">
+            <!-- Breadcrumb -->
+            <nav class="mb-6 text-sm">
+                <ol class="flex items-center space-x-2 text-gray-500">
+                    <li><a href="index.html" class="hover:text-rose-600">Trang chủ</a></li>
+                    <li><i class="fas fa-chevron-right text-xs mx-1"></i></li>
+                    <li><a href="sanpham.html" class="hover:text-rose-600">Sản phẩm</a></li>
+                    <li><i class="fas fa-chevron-right text-xs mx-1"></i></li>
+                    <li id="breadcrumb-name" class="text-rose-600 font-medium">Sản phẩm</li>
+                </ol>
+            </nav>
+
+            <!-- Chi tiết sản phẩm -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-6 lg:p-8">
+                    <!-- Cột hình ảnh -->
+                    <div>
+                        <div class="relative mb-4 rounded-xl overflow-hidden bg-gray-100">
+                            <img id="main-image" src="" alt="Sản phẩm"
+                                class="main-image w-full h-80 lg:h-[450px] object-cover">
+                            <div id="discount-badge"
+                                class="absolute top-4 left-4 bg-rose-600 text-white text-sm font-bold px-3 py-1 rounded-full hidden">
+                            </div>
+                        </div>
+                        <div id="thumbnail-gallery" class="grid grid-cols-4 gap-3"></div>
+                    </div>
+
+                    <!-- Cột thông tin -->
+                    <div>
+                        <h1 id="product-name" class="text-2xl lg:text-3xl font-bold text-gray-800 mb-2"></h1>
+                        <p class="text-gray-500 text-sm mb-4">Mã SP: <span id="product-code" class="font-medium"></span>
+                        </p>
+
+                        <div class="flex items-center mb-4">
+                            <div id="rating-stars" class="flex text-amber-400 mr-2"></div>
+                            <span class="text-gray-500">(<span id="review-count">0</span> đánh giá)</span>
+                            <span class="mx-3 text-gray-300">|</span>
+                            <span class="text-green-600"><i class="fas fa-check-circle mr-1"></i>Còn hàng</span>
+                        </div>
+
+                        <div class="flex items-baseline mb-6">
+                            <span id="product-price" class="text-3xl font-bold text-rose-600"></span>
+                            <span id="product-old-price" class="text-gray-400 line-through ml-3 text-lg hidden"></span>
+                        </div>
+
+                        <p id="short-description" class="text-gray-600 mb-6 leading-relaxed"></p>
+
+                        <!-- Chọn màu sắc -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Màu sắc: <span
+                                    id="selected-color" class="font-normal text-gray-500"></span></label>
+                            <div id="color-options" class="flex flex-wrap gap-3"></div>
+                        </div>
+
+                        <!-- Chọn kích cỡ -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Kích cỡ: <span
+                                    id="selected-size" class="font-normal text-gray-500"></span></label>
+                            <div id="size-options" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Số lượng -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Số lượng:</label>
+                            <div class="flex items-center">
+                                <button id="qty-decrease"
+                                    class="w-10 h-10 border border-gray-300 rounded-l-lg flex items-center justify-center hover:bg-gray-100">
+                                    <i class="fas fa-minus text-gray-600"></i>
+                                </button>
+                                <input type="number" id="quantity" value="1" min="1" max="99"
+                                    class="w-16 h-10 border-t border-b border-gray-300 text-center text-lg font-medium">
+                                <button id="qty-increase"
+                                    class="w-10 h-10 border border-gray-300 rounded-r-lg flex items-center justify-center hover:bg-gray-100">
+                                    <i class="fas fa-plus text-gray-600"></i>
+                                </button>
+                                <span class="ml-4 text-gray-500 text-sm">Còn <span id="stock-count">0</span> sản
+                                    phẩm</span>
+                            </div>
+                        </div>
+
+                        <!-- Nút mua hàng -->
+                        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                            <button id="add-to-cart-btn"
+                                class="flex-1 bg-gray-800 hover:bg-gray-900 text-white py-4 px-6 rounded-full font-semibold flex items-center justify-center">
+                                <i class="fas fa-cart-plus mr-2"></i>Thêm vào giỏ hàng
+                            </button>
+                            <button id="buy-now-btn"
+                                class="flex-1 bg-rose-600 hover:bg-rose-700 text-white py-4 px-6 rounded-full font-semibold flex items-center justify-center">
+                                <i class="fas fa-bolt mr-2"></i>Mua ngay
+                            </button>
+                        </div>
+
+                        <!-- Thông tin bổ sung -->
+                        <div class="border-t border-gray-100 pt-6">
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div class="flex items-center text-gray-600"><i
+                                        class="fas fa-shipping-fast text-rose-500 mr-3"></i>Miễn phí vận chuyển đơn từ
+                                    500k</div>
+                                <div class="flex items-center text-gray-600"><i
+                                        class="fas fa-undo text-rose-500 mr-3"></i>Đổi trả trong 7 ngày</div>
+                                <div class="flex items-center text-gray-600"><i
+                                        class="fas fa-shield-alt text-rose-500 mr-3"></i>Cam kết chính hãng 100%</div>
+                                <div class="flex items-center text-gray-600"><i
+                                        class="fas fa-phone-alt text-rose-500 mr-3"></i>Hotline: 0220 123 4567</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs mô tả chi tiết -->
+            <div class="bg-white rounded-2xl shadow-sm mt-6 overflow-hidden">
+                <div class="border-b border-gray-200">
+                    <div class="flex overflow-x-auto">
+                        <button class="tab-btn active px-6 py-4 text-sm font-semibold text-gray-700 whitespace-nowrap"
+                            data-tab="description">Mô tả sản phẩm</button>
+                        <button class="tab-btn px-6 py-4 text-sm font-semibold text-gray-700 whitespace-nowrap"
+                            data-tab="details">Thông tin chi tiết</button>
+                        <button class="tab-btn px-6 py-4 text-sm font-semibold text-gray-700 whitespace-nowrap"
+                            data-tab="size-guide">Hướng dẫn chọn size</button>
+                    </div>
+                </div>
+
+                <div class="p-6 lg:p-8">
+                    <div id="tab-description" class="tab-content">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Mô tả sản phẩm</h3>
+                        <p id="full-description" class="text-gray-600 leading-relaxed mb-4"></p>
+                        <p class="text-gray-600 mb-4"><strong>Đặc điểm nổi bật:</strong></p>
+                        <ul class="list-disc pl-5 mb-4 space-y-2 text-gray-600">
+                            <li>Chất liệu cao cấp, thoáng mát</li>
+                            <li>Thiết kế đẹp, dễ phối đồ</li>
+                            <li>Đường may tỉ mỉ, chắc chắn</li>
+                            <li>Màu sắc bền, không phai</li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-details" class="tab-content hidden">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Thông tin chi tiết</h3>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <table class="w-full text-sm">
+                                <tr class="border-b">
+                                    <td class="py-3 text-gray-500 font-medium w-1/3">Thương hiệu</td>
+                                    <td class="py-3 text-gray-800">HD Fashion</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3 text-gray-500 font-medium">Xuất xứ</td>
+                                    <td class="py-3 text-gray-800">Việt Nam</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3 text-gray-500 font-medium">Chất liệu</td>
+                                    <td id="detail-material" class="py-3 text-gray-800"></td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3 text-gray-500 font-medium">Kiểu dáng</td>
+                                    <td id="detail-style" class="py-3 text-gray-800"></td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3 text-gray-500 font-medium">Phù hợp</td>
+                                    <td id="detail-occasion" class="py-3 text-gray-800"></td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3 text-gray-500 font-medium">Giới tính</td>
+                                    <td id="detail-gender" class="py-3 text-gray-800"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-gray-500 font-medium">Bảo hành</td>
+                                    <td class="py-3 text-gray-800">Đổi trả 7 ngày</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="tab-size-guide" class="tab-content hidden">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Bảng size tham khảo</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm border border-gray-200 rounded-lg">
+                                <thead class="bg-rose-50">
+                                    <tr>
+                                        <th class="py-3 px-4 text-left font-semibold">Size</th>
+                                        <th class="py-3 px-4 text-left font-semibold">Chiều cao (cm)</th>
+                                        <th class="py-3 px-4 text-left font-semibold">Cân nặng (kg)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="py-3 px-4 font-medium">S</td>
+                                        <td class="py-3 px-4">155 - 162</td>
+                                        <td class="py-3 px-4">45 - 55</td>
+                                    </tr>
+                                    <tr class="border-b bg-gray-50">
+                                        <td class="py-3 px-4 font-medium">M</td>
+                                        <td class="py-3 px-4">162 - 168</td>
+                                        <td class="py-3 px-4">55 - 65</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-3 px-4 font-medium">L</td>
+                                        <td class="py-3 px-4">168 - 175</td>
+                                        <td class="py-3 px-4">65 - 75</td>
+                                    </tr>
+                                    <tr class="border-b bg-gray-50">
+                                        <td class="py-3 px-4 font-medium">XL</td>
+                                        <td class="py-3 px-4">175 - 182</td>
+                                        <td class="py-3 px-4">75 - 85</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium">XXL</td>
+                                        <td class="py-3 px-4">182 - 188</td>
+                                        <td class="py-3 px-4">85 - 95</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center text-gray-500">
+                <p>© 2025 HD Fashion. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-lg z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Giỏ hàng của bạn</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700"><i
+                        class="fas fa-times text-xl"></i></button>
+            </div>
+            <div id="cart-items" class="mb-6"></div>
+            <div id="cart-summary" class="border-t border-gray-200 pt-4 hidden">
+                <div class="flex justify-between mb-2"><span>Tạm tính:</span><span id="subtotal">0đ</span></div>
+                <div class="flex justify-between font-bold text-lg mb-4"><span>Tổng cộng:</span><span
+                        id="total">0đ</span></div>
+                <button id="checkout-button"
+                    class="w-full bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-full font-medium">Thanh
+                    toán</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load dữ liệu sản phẩm -->
+    <script src="products-data.js"></script>
+    <script>
+        // Biến trạng thái
+        let selectedColor = null;
+        let selectedSize = null;
+        let quantity = 1;
+        let currentProduct = null;
+        let cart = [];
+
+        // Load sản phẩm từ URL
+        function loadProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id')) || 1;
+            currentProduct = getProductById(productId);
+
+            if (!currentProduct) {
+                document.querySelector('main').innerHTML = '<div class="text-center py-20"><h2 class="text-2xl text-gray-600">Không tìm thấy sản phẩm</h2><a href="sanpham.html" class="text-rose-600 hover:underline mt-4 inline-block">Quay lại trang sản phẩm</a></div>';
+                return;
+            }
+
+            // Cập nhật tiêu đề trang
+            document.title = currentProduct.name + ' - HD Fashion';
+
+            // Thông tin cơ bản
+            document.getElementById('product-name').textContent = currentProduct.name;
+            document.getElementById('breadcrumb-name').textContent = currentProduct.name;
+            document.getElementById('product-code').textContent = currentProduct.code;
+            document.getElementById('product-price').textContent = formatPrice(currentProduct.price) + 'đ';
+            document.getElementById('short-description').textContent = currentProduct.description;
+            document.getElementById('full-description').textContent = currentProduct.fullDescription;
+            document.getElementById('review-count').textContent = currentProduct.reviews;
+            document.getElementById('rating-stars').innerHTML = renderStars(currentProduct.rating);
+            document.getElementById('stock-count').textContent = currentProduct.stock;
+
+            // Giá cũ nếu có
+            if (currentProduct.oldPrice) {
+                document.getElementById('product-old-price').textContent = formatPrice(currentProduct.oldPrice) + 'đ';
+                document.getElementById('product-old-price').classList.remove('hidden');
+                const discount = Math.round((currentProduct.oldPrice - currentProduct.price) / currentProduct.oldPrice * 100);
+                document.getElementById('discount-badge').textContent = '-' + discount + '%';
+                document.getElementById('discount-badge').classList.remove('hidden');
+            }
+
+            // Ảnh chính
+            document.getElementById('main-image').src = currentProduct.image;
+            document.getElementById('main-image').alt = currentProduct.name;
+
+            // Thumbnails
+            let thumbHtml = '';
+            currentProduct.images.forEach((img, i) => {
+                thumbHtml += '<img src="' + img + '" alt="Thumb ' + (i + 1) + '" class="thumbnail-item w-full h-20 object-cover rounded-lg ' + (i === 0 ? 'active' : '') + '" data-index="' + i + '">';
+            });
+            document.getElementById('thumbnail-gallery').innerHTML = thumbHtml;
+
+            // Màu sắc
+            let colorHtml = '';
+            currentProduct.colors.forEach((color, i) => {
+                const isFirst = i === 0;
+                colorHtml += '<button class="color-btn w-10 h-10 rounded-full border-2 ' + (isFirst ? 'selected' : '') + '" style="background-color: ' + color.code + '; ' + (color.code === '#FFFFFF' ? 'border-color: #e5e7eb;' : 'border-color: transparent;') + '" data-color="' + color.name + '" title="' + color.name + '"></button>';
+                if (isFirst) selectedColor = color.name;
+            });
+            document.getElementById('color-options').innerHTML = colorHtml;
+            document.getElementById('selected-color').textContent = selectedColor;
+
+            // Size
+            let sizeHtml = '';
+            currentProduct.sizes.forEach((size, i) => {
+                const isFirst = i === 0;
+                sizeHtml += '<button class="size-btn px-4 py-2 border-2 rounded-lg font-medium border-gray-300 ' + (isFirst ? 'selected' : '') + '" data-size="' + size + '">' + size + '</button>';
+                if (isFirst) selectedSize = size;
+            });
+            document.getElementById('size-options').innerHTML = sizeHtml;
+            document.getElementById('selected-size').textContent = selectedSize;
+
+            // Chi tiết
+            document.getElementById('detail-material').textContent = currentProduct.material;
+            document.getElementById('detail-style').textContent = currentProduct.style;
+            document.getElementById('detail-occasion').textContent = currentProduct.occasion;
+            const genderMap = { nam: 'Nam', nu: 'Nữ', unisex: 'Unisex' };
+            document.getElementById('detail-gender').textContent = genderMap[currentProduct.gender] || currentProduct.gender;
+
+            attachEventListeners();
+        }
+
+        // Gắn sự kiện
+        function attachEventListeners() {
+            // Thumbnails
+            document.querySelectorAll('.thumbnail-item').forEach(thumb => {
+                thumb.addEventListener('click', function () {
+                    document.querySelectorAll('.thumbnail-item').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById('main-image').src = currentProduct.images[this.dataset.index];
+                });
+            });
+
+            // Màu sắc
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedColor = this.dataset.color;
+                    document.getElementById('selected-color').textContent = selectedColor;
+                });
+            });
+
+            // Size
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedSize = this.dataset.size;
+                    document.getElementById('selected-size').textContent = selectedSize;
+                });
+            });
+
+            // Số lượng
+            document.getElementById('qty-decrease').addEventListener('click', function () {
+                const input = document.getElementById('quantity');
+                if (parseInt(input.value) > 1) {
+                    input.value = parseInt(input.value) - 1;
+                    quantity = parseInt(input.value);
+                }
+            });
+
+            document.getElementById('qty-increase').addEventListener('click', function () {
+                const input = document.getElementById('quantity');
+                if (parseInt(input.value) < 99) {
+                    input.value = parseInt(input.value) + 1;
+                    quantity = parseInt(input.value);
+                }
+            });
+
+            document.getElementById('quantity').addEventListener('change', function () {
+                let val = parseInt(this.value);
+                if (isNaN(val) || val < 1) val = 1;
+                if (val > 99) val = 99;
+                this.value = val;
+                quantity = val;
+            });
+
+            // Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                    this.classList.add('active');
+                    document.getElementById('tab-' + this.dataset.tab).classList.remove('hidden');
+                });
+            });
+
+            // Thêm vào giỏ
+            document.getElementById('add-to-cart-btn').addEventListener('click', addToCart);
+
+            // Mua ngay
+            document.getElementById('buy-now-btn').addEventListener('click', function () {
+                addToCart();
+                window.location.href = 'checkout.html';
+            });
+        }
+
+        // Thêm vào giỏ hàng
+        function addToCart() {
+            if (!selectedSize || !selectedColor) {
+                alert('Vui lòng chọn màu sắc và kích cỡ!');
+                return;
+            }
+
+            const itemId = currentProduct.id + '-' + selectedColor + '-' + selectedSize;
+            const existingItem = cart.find(item => item.itemId === itemId);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    itemId: itemId,
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    price: currentProduct.price,
+                    image: currentProduct.image,
+                    color: selectedColor,
+                    size: selectedSize,
+                    quantity: quantity
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            document.getElementById('cart-sidebar').classList.remove('translate-x-full');
+        }
+
+        // Lưu giỏ hàng
+        function saveCart() {
+            localStorage.setItem('hd_fashion_cart', JSON.stringify(cart));
+        }
+
+        // Cập nhật UI giỏ hàng
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartSummaryEl = document.getElementById('cart-summary');
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<div class="text-center py-8 text-gray-500"><i class="fas fa-shopping-cart text-4xl mb-4 text-gray-300"></i><p>Giỏ hàng của bạn đang trống</p></div>';
+                cartSummaryEl.classList.add('hidden');
+            } else {
+                let html = '';
+                let subtotal = 0;
+                cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                    html += '<div class="flex items-start gap-3 pb-4 mb-4 border-b border-gray-100" data-itemid="' + item.itemId + '">' +
+                        '<img src="' + item.image + '" alt="' + item.name + '" class="w-16 h-16 object-cover rounded">' +
+                        '<div class="flex-1">' +
+                        '<h4 class="font-medium text-sm">' + item.name + '</h4>' +
+                        '<p class="text-xs text-gray-500">' + item.color + ' / ' + item.size + '</p>' +
+                        '<p class="text-rose-600 font-medium text-sm">' + formatPrice(item.price) + 'đ x ' + item.quantity + '</p>' +
+                        '</div>' +
+                        '<button class="remove-item text-gray-400 hover:text-rose-600" data-itemid="' + item.itemId + '"><i class="fas fa-times"></i></button>' +
+                        '</div>';
+                });
+                cartItemsEl.innerHTML = html;
+                document.getElementById('subtotal').textContent = formatPrice(subtotal) + 'đ';
+                document.getElementById('total').textContent = formatPrice(subtotal) + 'đ';
+                cartSummaryEl.classList.remove('hidden');
+
+                // Xóa item
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        cart = cart.filter(item => item.itemId !== this.dataset.itemid);
+                        saveCart();
+                        updateCartUI();
+                    });
+                });
+            }
+        }
+
+        // Khởi tạo
+        document.addEventListener('DOMContentLoaded', function () {
+            loadProduct();
+
+            // Load giỏ hàng từ localStorage
+            const storedCart = localStorage.getItem('hd_fashion_cart');
+            if (storedCart) {
+                cart = JSON.parse(storedCart);
+                updateCartUI();
+            }
+
+            // Cập nhật khu vực đăng nhập/tài khoản
+            updateAuthArea();
+
+            // Cart sidebar
+            document.getElementById('cart-button').addEventListener('click', function () {
+                document.getElementById('cart-sidebar').classList.remove('translate-x-full');
+            });
+
+            document.getElementById('close-cart').addEventListener('click', function () {
+                document.getElementById('cart-sidebar').classList.add('translate-x-full');
+            });
+
+            document.getElementById('checkout-button').addEventListener('click', function () {
+                window.location.href = 'checkout.html';
+            });
+        });
+
+        // Cập nhật khu vực tài khoản trong header
+        function updateAuthArea() {
+            const authArea = document.getElementById('auth-area');
+            if (!authArea) return;
+
+            const isLoggedIn = localStorage.getItem('user_logged_in') === 'true';
+            const userName = localStorage.getItem('user_name') || 'User';
+
+            if (isLoggedIn) {
+                const initial = userName.charAt(0).toUpperCase();
+                authArea.innerHTML = `
+                    <a href="taikhoan.html" class="flex items-center space-x-2 hover:opacity-80">
+                        <div class="w-8 h-8 bg-rose-600 rounded-full flex items-center justify-center text-white font-bold text-sm">${initial}</div>
+                        <span class="font-medium text-gray-700">${userName}</span>
+                    </a>
+                `;
+            } else {
+                authArea.innerHTML = `
+                    <a href="login.html" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-bg">Đăng nhập</a>
+                `;
+            }
+        }
+    </script>
+</body>
+
+</html>

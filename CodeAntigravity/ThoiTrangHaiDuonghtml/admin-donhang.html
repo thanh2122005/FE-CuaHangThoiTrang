@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đơn hàng - HD Fashion Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        body { font-family: 'Quicksand', sans-serif; }
+        .nav-item:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .nav-item.active { background-color: rgba(255, 255, 255, 0.2); border-left: 3px solid #fff; }
+        .status-pending { background-color: #fef3c7; color: #92400e; }
+        .status-confirmed { background-color: #dbeafe; color: #1e40af; }
+        .status-shipping { background-color: #e0e7ff; color: #3730a3; }
+        .status-completed { background-color: #d1fae5; color: #065f46; }
+        .status-cancelled { background-color: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-gray-800 to-gray-900 text-white flex-shrink-0">
+            <div class="p-6">
+                <a href="index.html" class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-tshirt mr-2 text-rose-500"></i>
+                    HD Fashion
+                </a>
+                <p class="text-gray-400 text-sm mt-1">Bảng điều khiển Admin</p>
+            </div>
+            <nav class="mt-6 px-4">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">Quản lý</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="admin-danhsach.html" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-box w-5"></i>
+                            <span class="ml-3">Danh sách sản phẩm</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-themsanpham.html" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-plus-circle w-5"></i>
+                            <span class="ml-3">Thêm sản phẩm mới</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-donhang.html" class="nav-item active flex items-center px-4 py-3 rounded-lg text-white">
+                            <i class="fas fa-shopping-bag w-5"></i>
+                            <span class="ml-3">Quản lý đơn hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-khachhang.html" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-user-friends w-5"></i>
+                            <span class="ml-3">Quản lý khách hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-nhanvien.html" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-users w-5"></i>
+                            <span class="ml-3">Quản lý nhân viên</span>
+                        </a>
+                    </li>
+                </ul>
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3 mt-6">Khác</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="index.html" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-home w-5"></i>
+                            <span class="ml-3">Về trang chủ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="logout()" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:text-white">
+                            <i class="fas fa-sign-out-alt w-5"></i>
+                            <span class="ml-3">Đăng xuất</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Quản lý đơn hàng</h1>
+                    <p class="text-gray-600">Xem và xử lý các đơn hàng của khách hàng</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Xin chào, <strong id="admin-name">Admin</strong></span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=e11d48&color=fff" class="w-10 h-10 rounded-full">
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                            <i class="fas fa-clipboard-list text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-500">Tổng đơn hàng</p>
+                            <p class="text-2xl font-bold text-gray-800" id="total-orders">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-500">Chờ xác nhận</p>
+                            <p class="text-2xl font-bold text-gray-800" id="pending-orders">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-indigo-100 text-indigo-600">
+                            <i class="fas fa-truck text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-500">Đang giao</p>
+                            <p class="text-2xl font-bold text-gray-800" id="shipping-orders">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-500">Hoàn thành</p>
+                            <p class="text-2xl font-bold text-gray-800" id="completed-orders">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-red-100 text-red-600">
+                            <i class="fas fa-times-circle text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-500">Đã hủy</p>
+                            <p class="text-2xl font-bold text-gray-800" id="cancelled-orders">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Search -->
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <div class="flex-1 min-w-[200px]">
+                        <input type="text" id="search-input" placeholder="Tìm theo mã đơn, tên khách hàng, SĐT..."
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <select id="filter-status" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="pending">Chờ xác nhận</option>
+                            <option value="confirmed">Đã xác nhận</option>
+                            <option value="shipping">Đang giao</option>
+                            <option value="completed">Hoàn thành</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                    </div>
+                    <button onclick="applyFilters()" class="px-6 py-2 bg-rose-600 text-white rounded-lg hover:bg-rose-700 transition">
+                        <i class="fas fa-search mr-2"></i>Tìm kiếm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Danh sách đơn hàng (<span id="total-count">0</span>)</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Mã đơn</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Khách hàng</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">SĐT</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ngày đặt</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tổng tiền</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Trạng thái</th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table" class="divide-y divide-gray-200">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200">
+                    <div id="pagination" class="flex justify-center space-x-2"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">Chi tiết đơn hàng <span id="modal-order-id"></span></h3>
+                <button onclick="closeDetailModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6" id="modal-content">
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div id="status-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-gray-800">Cập nhật trạng thái đơn hàng</h3>
+            </div>
+            <div class="p-6">
+                <p class="mb-4">Đơn hàng: <strong id="status-order-id"></strong></p>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Trạng thái mới:</label>
+                <select id="new-status" class="w-full px-4 py-2 border border-gray-300 rounded-lg mb-4">
+                    <option value="pending">Chờ xác nhận</option>
+                    <option value="confirmed">Đã xác nhận</option>
+                    <option value="shipping">Đang giao</option>
+                    <option value="completed">Hoàn thành</option>
+                    <option value="cancelled">Đã hủy</option>
+                </select>
+                <div class="flex space-x-3">
+                    <button onclick="closeStatusModal()" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Hủy</button>
+                    <button onclick="confirmUpdateStatus()" class="flex-1 px-4 py-2 bg-rose-600 text-white rounded-lg hover:bg-rose-700">Cập nhật</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toast-message">Thành công!</span>
+    </div>
+
+    <script>
+        // Kiểm tra đăng nhập
+        if (localStorage.getItem('admin_logged_in') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Hiển thị tên admin
+        const adminName = localStorage.getItem('admin_username') || 'Admin';
+        document.getElementById('admin-name').textContent = adminName;
+
+        // Dữ liệu đơn hàng mẫu
+        const sampleOrders = [
+            {
+                id: 'DH001',
+                customer: 'Nguyễn Văn An',
+                phone: '0901234567',
+                email: 'an.nguyen@email.com',
+                address: '123 Đường Trần Hưng Đạo, TP. Hải Dương',
+                date: '2025-12-25',
+                items: [
+                    { name: 'Áo Thun Nam HD01', quantity: 2, price: 250000 },
+                    { name: 'Quần Jean Nam HD05', quantity: 1, price: 450000 }
+                ],
+                subtotal: 950000,
+                shipping: 30000,
+                total: 980000,
+                status: 'pending',
+                paymentMethod: 'COD'
+            },
+            {
+                id: 'DH002',
+                customer: 'Trần Thị Bình',
+                phone: '0912345678',
+                email: 'binh.tran@email.com',
+                address: '456 Đường Lê Lợi, TP. Hải Dương',
+                date: '2025-12-24',
+                items: [
+                    { name: 'Váy Midi Vintage HD54', quantity: 1, price: 450000 },
+                    { name: 'Phụ kiện Túi xách HD38', quantity: 1, price: 320000 }
+                ],
+                subtotal: 770000,
+                shipping: 0,
+                total: 770000,
+                status: 'confirmed',
+                paymentMethod: 'Chuyển khoản'
+            },
+            {
+                id: 'DH003',
+                customer: 'Lê Văn Cường',
+                phone: '0923456789',
+                email: 'cuong.le@email.com',
+                address: '789 Đường Nguyễn Trãi, TP. Hải Dương',
+                date: '2025-12-23',
+                items: [
+                    { name: 'Set Áo Quần Unisex HD60', quantity: 1, price: 580000 }
+                ],
+                subtotal: 580000,
+                shipping: 30000,
+                total: 610000,
+                status: 'shipping',
+                paymentMethod: 'COD'
+            },
+            {
+                id: 'DH004',
+                customer: 'Phạm Thị Dung',
+                phone: '0934567890',
+                email: 'dung.pham@email.com',
+                address: '321 Đường Hai Bà Trưng, TP. Hải Dương',
+                date: '2025-12-22',
+                items: [
+                    { name: 'Giày Boot Nữ HD59', quantity: 1, price: 720000 },
+                    { name: 'Áo Khoác Bomber HD03', quantity: 1, price: 550000 }
+                ],
+                subtotal: 1270000,
+                shipping: 0,
+                total: 1270000,
+                status: 'completed',
+                paymentMethod: 'Chuyển khoản'
+            },
+            {
+                id: 'DH005',
+                customer: 'Hoàng Văn Em',
+                phone: '0945678901',
+                email: 'em.hoang@email.com',
+                address: '654 Đường Lý Thường Kiệt, TP. Hải Dương',
+                date: '2025-12-21',
+                items: [
+                    { name: 'Quần Baggy Nữ HD49', quantity: 2, price: 380000 }
+                ],
+                subtotal: 760000,
+                shipping: 30000,
+                total: 790000,
+                status: 'cancelled',
+                paymentMethod: 'COD'
+            }
+        ];
+
+        // Biến
+        let orders = [];
+        let filteredOrders = [];
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let currentOrderId = null;
+
+        // Load đơn hàng
+        function loadOrders() {
+            const savedOrders = localStorage.getItem('admin_orders');
+            if (savedOrders) {
+                orders = JSON.parse(savedOrders);
+            } else {
+                orders = [...sampleOrders];
+                localStorage.setItem('admin_orders', JSON.stringify(orders));
+            }
+            filteredOrders = [...orders];
+            updateStats();
+            renderTable();
+        }
+
+        // Cập nhật thống kê
+        function updateStats() {
+            document.getElementById('total-orders').textContent = orders.length;
+            document.getElementById('pending-orders').textContent = orders.filter(o => o.status === 'pending').length;
+            document.getElementById('shipping-orders').textContent = orders.filter(o => o.status === 'shipping').length;
+            document.getElementById('completed-orders').textContent = orders.filter(o => o.status === 'completed').length;
+            document.getElementById('cancelled-orders').textContent = orders.filter(o => o.status === 'cancelled').length;
+        }
+
+        // Render bảng
+        function renderTable() {
+            const tbody = document.getElementById('orders-table');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const ordersToShow = filteredOrders.slice(start, end);
+
+            if (ordersToShow.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-12 text-center text-gray-500">Không có đơn hàng nào</td></tr>';
+            } else {
+                tbody.innerHTML = ordersToShow.map(order => `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium text-rose-600">${order.id}</td>
+                        <td class="px-6 py-4">${order.customer}</td>
+                        <td class="px-6 py-4">${order.phone}</td>
+                        <td class="px-6 py-4">${formatDate(order.date)}</td>
+                        <td class="px-6 py-4 font-medium">${formatPrice(order.total)}đ</td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium ${getStatusClass(order.status)}">
+                                ${getStatusText(order.status)}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button onclick="viewDetail('${order.id}')" class="text-blue-600 hover:text-blue-800 mx-1" title="Xem chi tiết">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button onclick="openStatusModal('${order.id}')" class="text-green-600 hover:text-green-800 mx-1" title="Cập nhật trạng thái">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            document.getElementById('total-count').textContent = filteredOrders.length;
+            renderPagination();
+        }
+
+        // Phân trang
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            if (totalPages <= 1) { pagination.innerHTML = ''; return; }
+
+            let html = `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1 rounded border ${currentPage === 1 ? 'text-gray-400 cursor-not-allowed' : 'hover:bg-gray-50'}"><i class="fas fa-chevron-left"></i></button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button onclick="goToPage(${i})" class="px-3 py-1 rounded border ${i === currentPage ? 'bg-rose-600 text-white' : 'hover:bg-gray-50'}">${i}</button>`;
+            }
+            html += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1 rounded border ${currentPage === totalPages ? 'text-gray-400 cursor-not-allowed' : 'hover:bg-gray-50'}"><i class="fas fa-chevron-right"></i></button>`;
+            pagination.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderTable();
+        }
+
+        // Lọc
+        function applyFilters() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const status = document.getElementById('filter-status').value;
+
+            filteredOrders = orders.filter(o => {
+                const matchSearch = o.id.toLowerCase().includes(searchTerm) ||
+                                    o.customer.toLowerCase().includes(searchTerm) ||
+                                    o.phone.includes(searchTerm);
+                const matchStatus = status === 'all' || o.status === status;
+                return matchSearch && matchStatus;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Xem chi tiết
+        function viewDetail(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            document.getElementById('modal-order-id').textContent = order.id;
+            document.getElementById('modal-content').innerHTML = `
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <p class="text-sm text-gray-500">Khách hàng</p>
+                        <p class="font-medium">${order.customer}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Số điện thoại</p>
+                        <p class="font-medium">${order.phone}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Email</p>
+                        <p class="font-medium">${order.email}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Ngày đặt</p>
+                        <p class="font-medium">${formatDate(order.date)}</p>
+                    </div>
+                    <div class="col-span-2">
+                        <p class="text-sm text-gray-500">Địa chỉ giao hàng</p>
+                        <p class="font-medium">${order.address}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Phương thức thanh toán</p>
+                        <p class="font-medium">${order.paymentMethod}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Trạng thái</p>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium ${getStatusClass(order.status)}">${getStatusText(order.status)}</span>
+                    </div>
+                </div>
+                <h4 class="font-bold text-gray-800 mb-3">Sản phẩm đặt mua</h4>
+                <table class="w-full mb-4">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-2 text-left text-xs">Sản phẩm</th>
+                            <th class="px-4 py-2 text-center text-xs">Màu sắc</th>
+                            <th class="px-4 py-2 text-center text-xs">Size</th>
+                            <th class="px-4 py-2 text-center text-xs">SL</th>
+                            <th class="px-4 py-2 text-right text-xs">Đơn giá</th>
+                            <th class="px-4 py-2 text-right text-xs">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${order.items.map(item => `
+                            <tr class="border-b">
+                                <td class="px-4 py-2">${item.name}</td>
+                                <td class="px-4 py-2 text-center">${item.color || 'N/A'}</td>
+                                <td class="px-4 py-2 text-center">${item.size || 'N/A'}</td>
+                                <td class="px-4 py-2 text-center">${item.quantity}</td>
+                                <td class="px-4 py-2 text-right">${formatPrice(item.price)}đ</td>
+                                <td class="px-4 py-2 text-right">${formatPrice(item.price * item.quantity)}đ</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                <div class="border-t pt-4 space-y-2">
+                    <div class="flex justify-between">
+                        <span>Tạm tính:</span>
+                        <span>${formatPrice(order.subtotal)}đ</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Phí vận chuyển:</span>
+                        <span>${order.shipping === 0 ? 'Miễn phí' : formatPrice(order.shipping) + 'đ'}</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-lg text-rose-600">
+                        <span>Tổng cộng:</span>
+                        <span>${formatPrice(order.total)}đ</span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // Cập nhật trạng thái
+        function openStatusModal(orderId) {
+            currentOrderId = orderId;
+            const order = orders.find(o => o.id === orderId);
+            document.getElementById('status-order-id').textContent = orderId;
+            document.getElementById('new-status').value = order.status;
+            document.getElementById('status-modal').classList.remove('hidden');
+        }
+
+        function closeStatusModal() {
+            document.getElementById('status-modal').classList.add('hidden');
+            currentOrderId = null;
+        }
+
+        function confirmUpdateStatus() {
+            const newStatus = document.getElementById('new-status').value;
+            const index = orders.findIndex(o => o.id === currentOrderId);
+            if (index !== -1) {
+                orders[index].status = newStatus;
+                localStorage.setItem('admin_orders', JSON.stringify(orders));
+                updateStats();
+                applyFilters();
+                showToast('Cập nhật trạng thái thành công!');
+            }
+            closeStatusModal();
+        }
+
+        // Helper functions
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('vi-VN');
+        }
+
+        function getStatusClass(status) {
+            const classes = {
+                'pending': 'status-pending',
+                'confirmed': 'status-confirmed',
+                'shipping': 'status-shipping',
+                'completed': 'status-completed',
+                'cancelled': 'status-cancelled'
+            };
+            return classes[status] || '';
+        }
+
+        function getStatusText(status) {
+            const texts = {
+                'pending': 'Chờ xác nhận',
+                'confirmed': 'Đã xác nhận',
+                'shipping': 'Đang giao',
+                'completed': 'Hoàn thành',
+                'cancelled': 'Đã hủy'
+            };
+            return texts[status] || status;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('admin_logged_in');
+            localStorage.removeItem('admin_username');
+            window.location.href = 'login.html';
+        }
+
+        // Event listeners
+        document.getElementById('search-input').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') applyFilters();
+        });
+        document.getElementById('filter-status').addEventListener('change', applyFilters);
+
+        // Khởi tạo
+        loadOrders();
+    </script>
+</body>
+</html>
